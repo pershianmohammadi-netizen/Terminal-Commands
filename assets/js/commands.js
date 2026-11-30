@@ -1,24 +1,42 @@
 /* ================= commands.js — رندر دستورها، ویرایشگر، کپی ================= */
+const faNum = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+function visibleEntries(){
+  const pq = parseQuery(searchQuery);
+  let arr = state.entries.filter(e=>{
+    if(activeFilter === 'none') return !(e.lists||[]).length;
+    if(activeFilter !== 'all') return (e.lists||[]).includes(activeFilter);
+    return true;
+  });
+  if(pq.raw){
+    arr = arr.map((e,i)=>({ e, i, s:scoreEntry(e, pq) }))
+             .filter(x=>x.s > 0)
+             .sort((a,b)=> b.s - a.s || a.i - b.i)
+             .map(x=>x.e);
+  }
+  return arr;
+}
+
 function render(){
   renderFilters();
   renderListsPanel();
   const root = document.getElementById('entries');
   root.replaceChildren();
   const q = searchQuery.trim();
-
-  const filtered = state.entries.filter(e=>{
-    if(activeFilter === 'none'){ if((e.lists||[]).length) return false; }
-    else if(activeFilter !== 'all'){ if(!(e.lists||[]).includes(activeFilter)) return false; }
-    if(q && !matchesQuery(e, q)) return false;
-    return true;
-  });
+  const info = document.getElementById('countInfo');
+  document.getElementById('clearSearch').classList.toggle('show', !!searchQuery);
 
   if(!state.entries.length){
+    info.textContent = '';
     const empty = document.createElement('div');
     empty.className = 'empty';
     empty.textContent = 'هنوز دستوری ذخیره نکرده‌ای. با دکمه + یک دستور جدید اضافه کن.';
     root.append(empty); return;
   }
+  const filtered = visibleEntries();
+  info.textContent = (q || activeFilter !== 'all')
+    ? `${faNum(filtered.length)} نتیجه از ${faNum(state.entries.length)} دستور`
+    : `${faNum(state.entries.length)} دستور`;
   if(!filtered.length){
     const empty = document.createElement('div');
     empty.className = 'empty';
@@ -32,27 +50,35 @@ function render(){
 
     const heading = document.createElement('div');
     heading.className = 'title-box';
+    const main = document.createElement('div');
+    main.className = 'title-main';
     const title = document.createElement('span');
+    title.className = 'title-text';
     highlightInto(title, item.title, q);
-    entryListObjects(item).forEach(o=>{
-      const pill = document.createElement('span');
-      pill.className = 'tag-pill';
-      pill.textContent = o.name;
-      pill.style.background = o.color;
-      pill.style.color = readableTextOn(o.color);
-      title.append(pill);
-    });
+    main.append(title);
+    const objs = entryListObjects(item);
+    if(objs.length){
+      const tags = document.createElement('span');
+      tags.className = 'title-tags';
+      objs.forEach(o=>{
+        const pill = document.createElement('span');
+        pill.className = 'tag-pill';
+        pill.textContent = o.name;
+        tags.append(pill);
+      });
+      main.append(tags);
+    }
 
     const controls = document.createElement('div');
     controls.className = 'title-actions';
     const edit = document.createElement('button');
-    edit.className = 'small'; edit.textContent = 'ویرایش';
+    edit.className = 'small'; edit.type = 'button'; edit.textContent = 'ویرایش';
     edit.addEventListener('click', ()=>openEditor(item.id));
     const del = document.createElement('button');
-    del.className = 'small'; del.textContent = 'حذف';
+    del.className = 'small'; del.type = 'button'; del.textContent = 'حذف';
     del.addEventListener('click', ()=>deleteEntry(item.id));
     controls.append(edit, del);
-    heading.append(title, controls);
+    heading.append(main, controls);
     applyTitleStyle(heading, item);
 
     const box = document.createElement('div');
@@ -83,18 +109,21 @@ async function copyCode(value, button){
     const old=button.textContent;
     button.textContent='کپی شد ✓'; button.classList.add('copied');
     setTimeout(()=>{ button.textContent=old; button.classList.remove('copied'); },1500);
-  }catch(e){ alert('کپی خودکار در این مرورگر پشتیبانی نشد. کد را انتخاب و دستی کپی کن.'); }
+  }catch(e){ toast('کپی خودکار پشتیبانی نشد؛ کد را انتخاب و دستی کپی کن.'); }
 }
 
 let editingId = null;
 
+function selectedListIds(){
+  return Array.from(document.querySelectorAll('#entryLists input:checked')).map(cb=>cb.value);
+}
 function renderEditorLists(selected){
   const wrap = document.getElementById('entryLists');
   wrap.replaceChildren();
   if(!state.lists.length){
     const p = document.createElement('p');
     p.className = 'muted';
-    p.textContent = 'هنوز فهرستی نساخته‌ای. از پنل «فهرست‌ها و تگ‌ها» پایین صفحه اضافه کن.';
+    p.textContent = 'هنوز فهرستی نساخته‌ای. پایین، نام فهرست را بنویس و «افزودن» بزن.';
     wrap.append(p); return;
   }
   state.lists.forEach(l=>{
@@ -102,9 +131,22 @@ function renderEditorLists(selected){
     const cb = document.createElement('input');
     cb.type = 'checkbox'; cb.value = l.id;
     cb.checked = selected.includes(l.id);
-    lab.append(cb, document.createTextNode(l.name));
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${l.color};display:inline-block`;
+    lab.append(cb, dot, document.createTextNode(l.name));
     wrap.append(lab);
   });
+}
+function quickAddList(){
+  const input = document.getElementById('quickList');
+  const selected = selectedListIds();
+  const id = createList(input.value);
+  if(!id) return;
+  input.value = '';
+  selected.push(id);
+  renderEditorLists(selected);
+  render();
 }
 function openEditor(id=null){
   editingId = id;
@@ -112,6 +154,7 @@ function openEditor(id=null){
   document.getElementById('dialogTitle').textContent = item ? 'ویرایش دستور' : 'افزودن دستور جدید';
   document.getElementById('entryTitle').value = item ? item.title : '';
   document.getElementById('entryCode').value = item ? item.code : '';
+  document.getElementById('quickList').value = '';
   renderEditorLists(item ? (item.lists||[]) : []);
   document.getElementById('editorOverlay').classList.add('show');
   setTimeout(()=>document.getElementById('entryTitle').focus(),50);
@@ -125,7 +168,7 @@ function saveEntryFromForm(){
   const title = document.getElementById('entryTitle').value.trim();
   const code = document.getElementById('entryCode').value;
   if(!title || !code.trim()) return;
-  const lists = Array.from(document.querySelectorAll('#entryLists input:checked')).map(cb=>cb.value);
+  const lists = selectedListIds();
   if(editingId){
     const item = state.entries.find(x=>x.id===editingId);
     if(item){ item.title = title; item.code = code; item.lists = lists; }
