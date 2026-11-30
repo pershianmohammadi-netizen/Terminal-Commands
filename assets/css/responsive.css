@@ -1,0 +1,10 @@
+/* ===== سازگاری موبایل و دسکتاپ ===== */
+@media(min-width:600px){
+  body{padding-top:34px}
+  h1{font-size:1.95rem}
+  .title-box{font-size:1.35rem}
+}
+@media(max-width:420px){
+  .title-box{font-size:1.15rem}
+  .toolbar .action{flex:1 1 45%}
+}
