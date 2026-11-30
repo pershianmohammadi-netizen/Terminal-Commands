@@ -49,7 +49,11 @@ function buildMarkdown(){
   const meta = {
     app:'Terminal Command Notebook', version:3, createdAt:new Date().toISOString(),
     lists: state.lists,
-    entries: ordered.map(e=>({ id:e.id, lists:(e.lists||[]).filter(id=>listById(id)) }))
+    entries: ordered.map(e=>({
+  id: e.id,
+  description: e.description || '',
+  lists: (e.lists || []).filter(id=>listById(id))
+}))
   };
   const lines = [];
   lines.push(MD_META_PREFIX + safeJson(meta) + MD_META_SUFFIX);
@@ -57,9 +61,11 @@ function buildMarkdown(){
   lines.push('');
   groups.forEach((g,i)=>{
     lines.push(`## ${i+1}. ${g.name}`);
-    lines.push('| دستور | کاربرد |');
+    lines.push('| دستور | عنوان / کاربرد | توضیحات |');
     lines.push('| --- | --- |');
-    g.items.forEach(e=> lines.push(`| ${encodeCode(e.code)} | ${encodeTitle(e.title)} |`));
+    g.items.forEach(e=> lines.push(
+  `| ${encodeCode(e.code)} | ${encodeTitle(e.title)} | ${encodeTitle(e.description || '')} |`
+));
     lines.push('');
   });
   if(!ordered.length) lines.push('_هیچ دستوری ذخیره نشده است._');
@@ -108,7 +114,12 @@ function parseMarkdownBackup(text){
     const code = decodeCode(cells[0]).replace(/\s+$/,'');
     const title = cells[1].replace(/<br\s*\/?>/gi,' ').trim();
     if(!code.trim()) continue;
-    rows.push({ code, title: title || code, section });
+    rows.push({
+  code,
+  title: title || code,
+  description: cells[2] || '',
+  section
+});
   }
   if(!rows.length) throw new Error('no rows');
 
@@ -132,7 +143,15 @@ function parseMarkdownBackup(text){
       const l = lists.find(x=>x.name === r.section);
       if(l) ids = [l.id];
     }
-    return { id, title:r.title, code:r.code, lists:ids };
+    return {
+  id,
+  title: r.title,
+  description: exact
+    ? (meta.entries[i].description || r.description || '')
+    : (r.description || ''),
+  code: r.code,
+  lists: ids
+};
   });
   return { lists, entries, exact };
 }
@@ -206,7 +225,13 @@ function mergeInto(result){
   result.entries.forEach(e=>{
     if(state.entries.some(x=>x.title === e.title && x.code === e.code)) return;
     const lists = (e.lists||[]).map(id=>idMap[id]).filter(Boolean);
-    state.entries.push({ id: state.entries.some(x=>x.id === e.id) ? uid() : e.id, title:e.title, code:e.code, lists });
+    state.entries.push({
+  id: state.entries.some(x=>x.id === e.id) ? uid() : e.id,
+  title: e.title,
+  description: e.description || '',
+  code: e.code,
+  lists
+});
     added++;
   });
   return added;

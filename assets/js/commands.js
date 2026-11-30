@@ -55,7 +55,14 @@ function render(){
     const title = document.createElement('span');
     title.className = 'title-text';
     highlightInto(title, item.title, q);
-    main.append(title);
+main.append(title);
+
+if(item.description){
+  const description = document.createElement('div');
+  description.className = 'entry-description';
+  highlightInto(description, item.description, q);
+  main.append(description);
+}
     const objs = entryListObjects(item);
     if(objs.length){
       const tags = document.createElement('span');
@@ -70,16 +77,38 @@ function render(){
     }
 
     const controls = document.createElement('div');
-    controls.className = 'title-actions';
-    const edit = document.createElement('button');
-    edit.className = 'small'; edit.type = 'button'; edit.textContent = 'ویرایش';
-    edit.addEventListener('click', ()=>openEditor(item.id));
-    const del = document.createElement('button');
-    del.className = 'small'; del.type = 'button'; del.textContent = 'حذف';
-    del.addEventListener('click', ()=>deleteEntry(item.id));
-    controls.append(edit, del);
-    heading.append(main, controls);
-    applyTitleStyle(heading, item);
+controls.className = 'title-actions';
+
+const edit = document.createElement('button');
+edit.className = 'icon-action edit-action';
+edit.type = 'button';
+edit.title = 'ویرایش دستور';
+edit.setAttribute('aria-label', 'ویرایش دستور');
+edit.innerHTML = `
+  <svg viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h9"/>
+    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+  </svg>
+`;
+edit.addEventListener('click', () => openEditor(item.id));
+
+const del = document.createElement('button');
+del.className = 'icon-action delete-action';
+del.type = 'button';
+del.title = 'حذف دستور';
+del.setAttribute('aria-label', 'حذف دستور');
+del.innerHTML = `
+  <svg viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="2"
+       stroke-linecap="round">
+    <path d="m18 6-12 12M6 6l12 12"/>
+  </svg>
+`;
+del.addEventListener('click', () => deleteEntry(item.id));
+
+controls.append(edit, del);
 
     const box = document.createElement('div');
     box.className = 'code-box';

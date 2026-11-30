@@ -33,11 +33,47 @@ $('backupFile').addEventListener('change', async e=>{
   catch(err){ toast('فایل بکاپ معتبر نیست؛ فایل .md خروجی همین برنامه (یا Markdown جدولی دستور/کاربرد) را انتخاب کن.'); }
   finally{ e.target.value = ''; }
 });
+/* ================= منوی همبرگری ================= */
+
+const menu = $('sideMenu');
+const backdrop = $('menuBackdrop');
+const menuToggle = $('menuToggle');
+
+function openMenu(){
+  menu.classList.add('open');
+  backdrop.classList.add('show');
+  menuToggle.setAttribute('aria-expanded', 'true');
+}
+
+function closeMenu(){
+  menu.classList.remove('open');
+  backdrop.classList.remove('show');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+menuToggle.addEventListener('click', openMenu);
+$('menuClose').addEventListener('click', closeMenu);
+backdrop.addEventListener('click', closeMenu);
+
+$('menuAddBtn').addEventListener('click', ()=>{
+  closeMenu();
+  openEditor();
+});
+
+$('exportBtn').addEventListener('click', ()=>{
+  closeMenu();
+  exportBackup();
+});
+
+$('importBtn').addEventListener('click', ()=>{
+  closeMenu();
+  $('backupFile').click();
+});
 
 /* میان‌بر دسکتاپ: «/» یا Ctrl+K برای جستجو، Esc برای بستن پنجره */
 document.addEventListener('keydown', e=>{
   const typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName || '');
-  if(e.key === 'Escape'){ closeEditor(); $('choiceOverlay').classList.remove('show'); return; }
+  if(e.key === 'Escape'){ closeEditor(); $('choiceOverlay').classList.remove('show');closeMenu(); return; }
   if((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
     e.preventDefault(); $('searchInput').focus(); $('searchInput').select();
   }
