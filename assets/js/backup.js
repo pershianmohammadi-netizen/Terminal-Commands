@@ -62,7 +62,7 @@ function buildMarkdown(){
   groups.forEach((g,i)=>{
     lines.push(`## ${i+1}. ${g.name}`);
     lines.push('| دستور | عنوان / کاربرد | توضیحات |');
-    lines.push('| --- | --- |');
+    lines.push('| --- | --- | --- |');
     g.items.forEach(e=> lines.push(
   `| ${encodeCode(e.code)} | ${encodeTitle(e.title)} | ${encodeTitle(e.description || '')} |`
 ));
