@@ -2,150 +2,140 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1117">
-<title>دفترچه دستورات ترمینال</title>
-<script>
-/* تنظیم تم قبل از رندر تا چشمک نزند */
-try{
-  var t = localStorage.getItem('termux-command-notebook-theme');
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', t);
-}catch(e){}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1f24">
+<title>دفترچه دستورات ترمینال — V5</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/css/themes.css">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body>
 
-<!-- منوی کناری -->
-<button class="menu-toggle" id="menuToggle" type="button"
-        aria-label="باز کردن منو" aria-expanded="false">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round">
-    <path d="M4 6h16M4 12h16M4 18h16"/>
-  </svg>
-</button>
+<main id="app">
 
-<div class="menu-backdrop" id="menuBackdrop"></div>
+  <!-- ============ Header ============ -->
+  <header class="app-header">
+    <div class="header-top">
+      <h1>دفترچه دستورات ترمینال</h1>
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="تغییر تم" title="تغییر تم">
+          <img src="assets/icons/moon.svg" alt="" width="20" height="20">
+        </button>
+        <button id="filterToggle" class="icon-btn" aria-label="فیلترها" aria-expanded="false" title="فیلترها">
+          <img src="assets/icons/filter.svg" alt="" width="20" height="20">
+        </button>
+        <button id="listsBtn" class="icon-btn" aria-label="مدیریت فهرست‌ها" title="مدیریت فهرست‌ها">
+          <img src="assets/icons/list.svg" alt="" width="20" height="20">
+        </button>
+      </div>
+    </div>
+    <p class="app-sub">دستور بساز، در محیط‌های مختلف ذخیره کن، جستجو بگیر و بکاپ بگیر.</p>
+  </header>
 
-<aside class="side-menu" id="sideMenu">
-  <div class="menu-header">
-    <strong>مدیریت دفترچه</strong>
-    <button id="menuClose" type="button" aria-label="بستن منو">×</button>
-  </div>
+  <!-- ============ Environment tabs ============ -->
+  <nav id="envTabs" class="env-tabs" role="tablist" aria-label="محیط‌های ترمینال">
+    <!-- تب‌ها با JS ساخته می‌شوند: همه / Termux / PowerShell / CMD / Bash / + -->
+  </nav>
 
-  <button class="menu-item" id="exportBtn" type="button">
-    <span>↓</span>
-    دانلود بکاپ
-  </button>
+  <!-- ============ Search ============ -->
+  <section class="search-wrap">
+    <div class="search-field">
+      <img src="assets/icons/search.svg" alt="" width="18" height="18" class="search-icon">
+      <input id="searchInput" type="search" placeholder="جستجو (از ابتدای کلمات)..." autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button id="searchClear" class="icon-btn small hidden" aria-label="پاک کردن جستجو" title="پاک کردن">
+        <img src="assets/icons/close.svg" alt="" width="16" height="16">
+      </button>
+    </div>
+  </section>
 
-  <button class="menu-item" id="importBtn" type="button">
-    <span>↑</span>
-    وارد کردن بکاپ
-  </button>
+  <!-- ============ Filters panel (closed by default) ============ -->
+  <section id="filterPanel" class="filter-panel hidden" aria-hidden="true">
+    <div class="filter-group">
+      <span class="filter-label">فهرست‌ها</span>
+      <div id="filterLists" class="chip-grid"></div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">تگ‌ها</span>
+      <div id="filterTags" class="chip-grid"></div>
+    </div>
+  </section>
 
-  <div class="menu-divider"></div>
+  <!-- ============ Lists manager ============ -->
+  <section id="listsPanel" class="panel hidden" aria-hidden="true">
+    <div class="panel-head">
+      <h2>مدیریت فهرست‌ها</h2>
+      <button id="listsClose" class="icon-btn small" aria-label="بستن">
+        <img src="assets/icons/close.svg" alt="" width="16" height="16">
+      </button>
+    </div>
+    <div id="listsList" class="lists-list"></div>
+    <form id="newListForm" class="panel-form" autocomplete="off">
+      <input id="newListName" type="text" maxlength="60" placeholder="نام فهرست جدید..." required>
+      <button class="btn primary" type="submit">افزودن</button>
+    </form>
+  </section>
 
-  <button class="menu-item" id="menuAddBtn" type="button">
-    <span>＋</span>
-    افزودن دستور جدید
-  </button>
+  <!-- ============ Commands list ============ -->
+  <section id="commandsRoot" class="commands-root" aria-live="polite">
+    <!-- کارت‌های دستور با JS ساخته می‌شوند -->
+  </section>
 
-  <input id="backupFile" type="file"
-    accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json,application/octet-stream">
-</aside>
+  <!-- ============ Footer note ============ -->
+  <footer class="app-footer">
+    <p class="muted">داده‌ها به‌صورت خودکار در همین دستگاه ذخیره می‌شوند. برای انتقال بین دستگاه‌ها از بکاپ استفاده کن.</p>
+  </footer>
 
-<button class="theme-fab" id="themeBtn" aria-pressed="false" aria-label="تغییر حالت روشن/تاریک" title="حالت روز / شب">
-  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-</button>
-
-<main>
-<header>
-  <h1>دفترچه دستورات ترمینال</h1>
-  <p>دستورهای ترموکس و PowerShell را ذخیره، فهرست‌بندی و جستجو کن.</p>
-</header>
-<div class="sticky-bar">
-  <div class="search-box">
-    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input class="search-input" id="searchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="جستجو: ابتدای کلمه‌ها را بنویس، مثلاً «pkg up»" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button class="clear-btn" id="clearSearch" type="button" aria-label="پاک کردن جستجو">×</button>
-  </div>
-  <div class="filter-row" id="filterRow"></div>
-</div>
-<div class="count-info" id="countInfo"></div>
-
-<div id="entries"></div>
-
-<section class="panel-box" id="listsPanel">
-  <h3>فهرست‌ها و تگ‌ها</h3>
-  <div id="listsList"></div>
-  <div class="add-list-row">
-    <input type="text" id="newListName" placeholder="نام فهرست جدید..." maxlength="60">
-    <button class="action primary" id="addListBtn" type="button">افزودن فهرست</button>
-  </div>
-</section>
-
-<p class="notice">دستورها خودکار در حافظه همین مرورگر ذخیره می‌شوند. بکاپ به‌صورت فایل Markdown (.md) در پوشه «دانلودها» ذخیره می‌شود و برای بازیابی همان فایل را وارد کن.</p>
 </main>
 
-<button class="fab" id="addBtn" type="button" aria-label="افزودن دستور" title="افزودن دستور">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-  <span class="fab-label">دستور جدید</span>
+<!-- ============ FAB ============ -->
+<button id="addBtn" class="fab" aria-label="افزودن دستور" title="افزودن دستور">
+  <img src="assets/icons/plus.svg" alt="" width="26" height="26">
 </button>
 
-<!-- ویرایشگر دستور -->
-<div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+<!-- ============ Editor dialog (add / edit / view) ============ -->
+<div id="editorOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
   <div class="dialog">
-    <h2 id="dialogTitle">افزودن دستور جدید</h2>
-    <form id="entryForm">
-      <label for="entryTitle">عنوان / کاربرد دستور</label>
-      <input type="text" id="entryTitle" maxlength="120" placeholder="مثلاً: به‌روزرسانی همه نرم‌افزارها" required>
-     <label for="entryDescription">توضیحات دستور (اختیاری)</label>
+    <header class="dialog-head">
+      <h2 id="editorTitle">افزودن دستور جدید</h2>
+      <button id="editorClose" class="icon-btn small" aria-label="بستن">
+        <img src="assets/icons/close.svg" alt="" width="16" height="16">
+      </button>
+    </header>
 
-<textarea
-  id="entryDescription"
-  class="description-input"
-  placeholder="توضیحات، نکات یا کاربرد این دستور را بنویس..."
-  spellcheck="true"
-  dir="rtl"
-  rows="3">
-</textarea>
-      <label for="entryCode">کد یا دستور</label>
-      <textarea id="entryCode" placeholder="مثلاً: winget upgrade --all" required spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
-      <label>فهرست‌ها (تگ)</label>
-      <div class="checklist" id="entryLists"></div>
-      <div class="quick-list">
-        <input type="text" id="quickList" placeholder="ساخت فهرست جدید همین‌جا..." maxlength="60">
-        <button class="action" type="button" id="quickListBtn">افزودن</button>
+    <form id="entryForm" autocomplete="off">
+      <label for="entryTitle">عنوان دستور</label>
+      <input id="entryTitle" type="text" maxlength="120" placeholder="مثلاً: به‌روزرسانی ترموکس" required>
+
+      <label for="entryNotes">توضیحات (اختیاری)</label>
+      <textarea id="entryNotes" rows="3" placeholder="توضیح کوتاه دربارهٔ این دستور..."></textarea>
+
+      <div class="env-code-section">
+        <div class="env-code-head">
+          <span>کد برای هر محیط</span>
+          <small class="muted">می‌توانی فقط برای بعضی محیط‌ها کد بگذاری.</small>
+        </div>
+        <div id="envCodeFields"></div>
       </div>
+
+      <label>فهرست‌ها</label>
+      <div id="entryLists" class="checklist"></div>
+
+      <label for="entryTags">تگ‌ها (با کاما جدا کن)</label>
+      <input id="entryTags" type="text" placeholder="مثلاً: شبکه, ssh, نصب">
+
       <div class="dialog-actions">
-        <button class="action primary" type="submit">ذخیره دستور</button>
-        <button class="action" type="button" id="cancelBtn">انصراف</button>
+        <button class="btn primary" type="submit">ذخیره</button>
+        <button class="btn" type="button" id="editorCancel">انصراف</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- پنجره انتخاب هنگام وارد کردن بکاپ -->
-<div class="overlay" id="choiceOverlay" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
-  <div class="dialog">
-    <h2 id="choiceTitle">وارد کردن بکاپ</h2>
-    <p id="choiceText"></p>
-    <div class="dialog-actions" id="choiceBtns"></div>
-  </div>
-</div>
+<!-- ============ Backup hidden input ============ -->
+<input id="backupFile" type="file" accept=".json,.md,application/json,text/markdown" hidden>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/js/storage.js"></script>
-<script src="assets/js/theme.js"></script>
-<script src="assets/js/search.js"></script>
-<script src="assets/js/categories.js"></script>
-<script src="assets/js/commands.js"></script>
-<script src="assets/js/backup.js"></script>
-<script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
