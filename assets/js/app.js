@@ -25,8 +25,6 @@ $('newListName').addEventListener('keydown', e=>{
   if(e.key==='Enter'){ e.preventDefault(); addListFromInput(); }
 });
 
-$('exportBtn').addEventListener('click', exportBackup);
-$('importBtn').addEventListener('click', ()=>$('backupFile').click());
 $('backupFile').addEventListener('change', async e=>{
   const file = e.target.files[0]; if(!file) return;
   try{ await importBackupFile(file); }
