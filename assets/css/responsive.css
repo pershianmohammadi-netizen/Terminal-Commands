@@ -1,10 +1,40 @@
-/* ===== سازگاری موبایل و دسکتاپ ===== */
-@media(min-width:600px){
-  body{padding-top:34px}
-  h1{font-size:1.95rem}
-  .title-box{font-size:1.35rem}
+/* ===== responsive.css — سازگاری اندروید و دسکتاپ ===== */
+
+/* موبایل کوچک */
+@media(max-width:480px){
+  body{padding:14px 12px 120px}
+  .sticky-bar{margin:0 -12px;padding:8px 12px 6px}
+  h1{font-size:1.45rem}
+  .title-box{padding:12px 14px}
+  .title-text{font-size:1.25rem}
+  .toolbar .action{flex:1 1 calc(50% - 4px);padding:10px 8px;font-size:.84rem}
+  .code-box{padding:52px 12px 14px}
+  pre{font-size:13px}
 }
-@media(max-width:420px){
-  .title-box{font-size:1.15rem}
-  .toolbar .action{flex:1 1 45%}
+
+/* تبلت و دسکتاپ */
+@media(min-width:700px){
+  body{padding:28px 24px 120px}
+  header{margin:34px 0 16px}
+  h1{font-size:2.1rem}
+  .sticky-bar{margin:0 -24px;padding:12px 24px 8px}
+  .title-text{font-size:1.5rem}
+  .fab{right:32px;bottom:32px;height:56px;border-radius:28px}
+  .fab .fab-label{display:inline}
+  .theme-fab{top:18px;left:22px}
+  pre{font-size:14.5px}
+}
+
+@media(min-width:1100px){
+  main{width:min(980px,100%)}
+}
+
+/* دکمه‌های لمسی: روی دستگاه‌های بدون hover، اثر hover حذف شود */
+@media(hover:none){
+  .action:hover,.chip:hover,.copy:hover,.theme-fab:hover{border-color:var(--border)}
+  .action.primary:hover,.fab:hover{filter:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
 }
