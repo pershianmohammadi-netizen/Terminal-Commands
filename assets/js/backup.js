@@ -1,142 +1,240 @@
-/* ================= backup.js — خروجی و بازیابی Markdown ================= */
+/* ================= backup.js — خروجی و بازیابی Markdown =================
+   فرمت فایل:
+     <!-- notebook-meta {...} -->        ← متادیتای نامرئی (تگ‌ها، رنگ‌ها، شناسه‌ها)
+     # دفترچه دستورات ترمینال
+     ## ۱. نام فهرست
+     | دستور | کاربرد |
+     | --- | --- |
+     | `دستور` | توضیح |
+   هر دستور فقط یک‌بار در فایل می‌آید (زیر فهرست اولش)؛ بقیه‌ی تگ‌ها در متادیتا ذخیره می‌شوند. */
 const MD_META_PREFIX = '<!-- notebook-meta ';
 const MD_META_SUFFIX = ' -->';
+const NO_LIST_NAME = 'بدون فهرست';
 
-function mdCell(s){ return String(s).replace(/\|/g,'\\|').replace(/\r?\n/g,' '); }
+function safeJson(o){ return JSON.stringify(o).replace(/</g,'\\u003c').replace(/>/g,'\\u003e'); }
+
+/* ---------- کدگذاری سلول‌های جدول ---------- */
+function encodeCode(code){
+  const t = String(code).replace(/\r\n?/g,'\n');
+  let maxRun = 0;
+  (t.match(/`+/g) || []).forEach(r => { maxRun = Math.max(maxRun, r.length); });
+  const fence = '`'.repeat(maxRun + 1);
+  const pad = (t.startsWith('`') || t.endsWith('`') || (t.startsWith(' ') && t.endsWith(' '))) ? ' ' : '';
+  return fence + pad + t.replace(/\|/g,'\\|').replace(/\n/g,'<br>') + pad + fence;
+}
+function encodeTitle(title){
+  return String(title).replace(/\r?\n/g,' ').replace(/\|/g,'\\|');
+}
+function decodeCode(cell){
+  const m = cell.match(/^(`+)([\s\S]*?)\1$/);
+  let body = m ? m[2] : cell;
+  if(m && body.length > 2 && body.startsWith(' ') && body.endsWith(' ') && body.trim() !== '') body = body.slice(1, -1);
+  return body.replace(/<br\s*\/?>/gi,'\n');
+}
+
+function primaryListId(e){
+  return (e.lists || []).find(id => listById(id)) || null;
+}
 
 function buildMarkdown(){
-  const meta = { app:'Terminal Command Notebook', version:2, createdAt:new Date().toISOString(), lists:state.lists, ids:state.entries.map(e=>e.id) };
+  const groups = [];
+  state.lists.forEach(l=>{
+    const items = state.entries.filter(e=>primaryListId(e) === l.id);
+    if(items.length) groups.push({ name:l.name, items });
+  });
+  const untagged = state.entries.filter(e=>!primaryListId(e));
+  if(untagged.length) groups.push({ name:NO_LIST_NAME, items:untagged });
+  const ordered = groups.flatMap(g=>g.items);
+
+  const meta = {
+    app:'Terminal Command Notebook', version:3, createdAt:new Date().toISOString(),
+    lists: state.lists,
+    entries: ordered.map(e=>({ id:e.id, lists:(e.lists||[]).filter(id=>listById(id)) }))
+  };
   const lines = [];
-  lines.push(MD_META_PREFIX + JSON.stringify(meta) + MD_META_SUFFIX);
+  lines.push(MD_META_PREFIX + safeJson(meta) + MD_META_SUFFIX);
   lines.push('# دفترچه دستورات ترمینال');
   lines.push('');
-  let n = 0;
-  state.lists.forEach(l=>{
-    const items = state.entries.filter(e=>(e.lists||[]).includes(l.id));
-    if(!items.length) return;
-    n++;
-    lines.push(`## ${n}. ${l.name}`);
+  groups.forEach((g,i)=>{
+    lines.push(`## ${i+1}. ${g.name}`);
     lines.push('| دستور | کاربرد |');
     lines.push('| --- | --- |');
-    items.forEach(e=> lines.push(`| \`${mdCell(e.code)}\` | ${mdCell(e.title)} |`));
+    g.items.forEach(e=> lines.push(`| ${encodeCode(e.code)} | ${encodeTitle(e.title)} |`));
     lines.push('');
   });
-  const untagged = state.entries.filter(e=>!(e.lists||[]).length);
-  if(untagged.length){
-    n++;
-    lines.push(`## ${n}. بدون فهرست`);
-    lines.push('| دستور | کاربرد |');
-    lines.push('| --- | --- |');
-    untagged.forEach(e=> lines.push(`| \`${mdCell(e.code)}\` | ${mdCell(e.title)} |`));
-    lines.push('');
-  }
-  if(!state.entries.length) lines.push('_هیچ دستوری ذخیره نشده است._');
+  if(!ordered.length) lines.push('_هیچ دستوری ذخیره نشده است._');
   return lines.join('\n');
 }
 
-function parseMarkdownBackup(text){
-  /* حالت ۱: بکاپ خود برنامه — متادیتا دارد، بازگردانی کامل و بدون افت */
-  const metaMatch = text.match(/<!--\s*notebook-meta\s+([\s\S]*?)\s*-->/);
-  if(metaMatch){
-    try{
-      const meta = JSON.parse(metaMatch[1]);
-      if(meta && Array.isArray(meta.lists)){
-        const lists = meta.lists.filter(l=>l && typeof l.name==='string')
-          .map((l,i)=>({ id:String(l.id||('list-'+i)), name:l.name, color: typeof l.color==='string'?l.color:pickColor(i) }));
-        const entries = [];
-        const tableRows = [...text.matchAll(/^\|\s*`([\s\S]*?)`\s*\|\s*(.*?)\s*\|\s*$/gm)];
-        tableRows.forEach((m,i)=>{
-          const code = m[1].replace(/\\\|/g,'|');
-          const title = m[2].replace(/\\\|/g,'|');
-          if(!title && !code) return;
-          entries.push({ id: (meta.ids && meta.ids[entries.length]) ? String(meta.ids[entries.length]) : ('md-'+i), title, code, lists:[] });
-        });
-        const sections = text.split(/^##\s+/m).slice(1);
-        let cursor = 0;
-        sections.forEach(sec=>{
-          const secName = sec.split('\n')[0].replace(/^\d+\.\s*/,'').trim();
-          const rows = [...sec.matchAll(/^\|\s*`([\s\S]*?)`\s*\|\s*(.*?)\s*\|\s*$/gm)];
-          const list = lists.find(l=>l.name === secName);
-          rows.forEach(()=>{
-            if(entries[cursor]){
-              if(list) entries[cursor].lists = [list.id];
-              cursor++;
-            }
-          });
-        });
-        return { lists, entries, exact:true };
-      }
-    }catch(e){ /* fall through */ }
+/* ---------- خواندن Markdown ---------- */
+function splitRow(line){
+  const t = line.trim();
+  if(!t.startsWith('|')) return null;
+  const cells = [];
+  let cur = '';
+  for(let i = 1; i < t.length; i++){
+    const ch = t[i];
+    if(ch === '\\' && t[i+1] === '|'){ cur += '|'; i++; continue; }
+    if(ch === '|'){ cells.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
   }
-  /* حالت ۲: هر فایل md جدولی — عنوان سکشن «## نام» یا شماره‌دار ساده «۱. نام» */
-  const lists = [];
-  const entries = [];
-  const headingRe = /^(?:#{1,3}\s+(.+)|([۰-۹0-9]+[.)]\s+.+))\s*$/;
-  let currentName = '';
-  const rowRe = /^\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*$/;
-  text.split(/\r?\n/).forEach(line=>{
-    const h = line.trim().match(headingRe);
-    if(h){
-      currentName = (h[1]||h[2]).replace(/^[۰-۹0-9]+[.)]?\s*/,'').trim();
-      return;
-    }
-    const m = line.match(rowRe);
-    if(!m) return;
-    const a = m[1], b = m[2];
-    if(/^[-:\s]+$/.test(a) || /^[-:\s]+$/.test(b)) return;
-    if(a==='دستور' && b==='کاربرد') return;
-    const cmd = a.replace(/^`|`$/g,'').replace(/\\\|/g,'|').trim();
-    const desc = b.replace(/\\\|/g,'|').trim();
-    if(!cmd) return;
-    let listId = null;
-    if(currentName && currentName !== 'بدون فهرست'){
-      let l = lists.find(x=>x.name===currentName);
-      if(!l){ l = { id:uid(), name:currentName, color:pickColor(lists.length) }; lists.push(l); }
-      listId = l.id;
-    }
-    entries.push({ id:uid(), title: desc || cmd, code: cmd, lists: listId ? [listId] : [] });
-  });
-  if(!entries.length) throw new Error('no rows');
-  return { lists, entries, exact:false };
+  if(cur.trim() !== '') cells.push(cur.trim());
+  return cells;
+}
+const isSepCell = c => /^:?-{2,}:?$/.test(c.trim());
+function isSepRow(cells){ return !!cells && cells.length >= 2 && cells.every(isSepCell); }
+
+function extractMeta(text){
+  const m = text.match(/<!--\s*notebook-meta\s+([\s\S]*?)\s*-->/);
+  if(!m) return null;
+  try{ const meta = JSON.parse(m[1]); return (meta && Array.isArray(meta.lists)) ? meta : null; }
+  catch(e){ return null; }
 }
 
-function exportBackup(){
-  const blob = new Blob([buildMarkdown()], { type:'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'terminal-commands-backup-'+new Date().toISOString().slice(0,10)+'.md';
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+function parseMarkdownBackup(text){
+  const meta = extractMeta(text);
+  const rows = [];   /* { code, title, section } */
+  const lines = text.split(/\r?\n/);
+  let section = '';
+  for(let i = 0; i < lines.length; i++){
+    const line = lines[i].trim();
+    const h = line.match(/^(#{1,6})\s+(.+?)\s*#*$/);
+    if(h){ section = h[1].length === 1 ? '' : stripNumbering(h[2]); continue; }
+    const plain = line.match(/^[۰-۹0-9]+[.)]\s+(.+)$/);
+    if(plain){ section = stripNumbering(plain[1]); continue; }
+    const cells = splitRow(line);
+    if(!cells || cells.length < 2 || isSepRow(cells)) continue;
+    if(isSepRow(splitRow(lines[i+1] || ''))) continue;    /* ردیف سرستون جدول */
+    const code = decodeCode(cells[0]).replace(/\s+$/,'');
+    const title = cells[1].replace(/<br\s*\/?>/gi,' ').trim();
+    if(!code.trim()) continue;
+    rows.push({ code, title: title || code, section });
+  }
+  if(!rows.length) throw new Error('no rows');
+
+  /* فهرست‌ها: اول از متادیتا، بعد بخش‌های جدید فایل */
+  const lists = meta ? meta.lists.map(sanitizeList).filter(Boolean) : [];
+  rows.forEach(r=>{
+    if(!r.section || r.section === NO_LIST_NAME) return;
+    if(!lists.some(l=>l.name === r.section)) lists.push({ id:uid(), name:r.section, color:pickColor(lists.length) });
+  });
+
+  const exact = !!(meta && Array.isArray(meta.entries) && meta.entries.length === rows.length);
+  const entries = rows.map((r,i)=>{
+    let ids = [];
+    let id = uid();
+    if(exact){
+      const me = meta.entries[i] || {};
+      if(me.id) id = String(me.id);
+      ids = (Array.isArray(me.lists) ? me.lists : []).filter(x => lists.some(l=>l.id === x));
+    }
+    if(!ids.length && r.section && r.section !== NO_LIST_NAME){
+      const l = lists.find(x=>x.name === r.section);
+      if(l) ids = [l.id];
+    }
+    return { id, title:r.title, code:r.code, lists:ids };
+  });
+  return { lists, entries, exact };
+}
+
+function parseLegacyJson(text){
+  const data = JSON.parse(text);
+  if(data && data.version === 2 && Array.isArray(data.lists) && Array.isArray(data.entries)){
+    return { lists:data.lists.map(sanitizeList).filter(Boolean), entries:data.entries.map(sanitizeEntry).filter(Boolean), exact:true };
+  }
+  const arr = Array.isArray(data) ? data : (Array.isArray(data && data.entries) ? data.entries : null);
+  if(!arr) throw new Error('invalid json');
+  const entries = arr.map(sanitizeEntry).filter(Boolean);
+  if(!entries.length) throw new Error('no rows');
+  return { lists:[], entries, exact:false };
+}
+
+/* ---------- خروجی: فایل .md در پوشه‌ی دانلودها ---------- */
+async function exportBackup(){
+  const md = buildMarkdown();
+  const name = 'terminal-commands-backup-' + new Date().toISOString().slice(0,10) + '.md';
+  const blob = new Blob([md], { type:'text/markdown;charset=utf-8' });
+  try{
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 8000);
+    toast('فایل بکاپ ساخته شد: ' + name + ' (پوشه Downloads)');
+  }catch(e){
+    /* مرورگرهایی که دانلود blob را قبول نمی‌کنند: اشتراک‌گذاری یا باز کردن data-URL */
+    try{
+      const file = new File([blob], name, { type:'text/markdown' });
+      if(navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file] }); return; }
+    }catch(_){}
+    window.open('data:text/markdown;charset=utf-8,' + encodeURIComponent(md), '_blank');
+  }
+}
+
+/* ---------- پنجره‌ی انتخاب ---------- */
+function askChoice(text, buttons){
+  return new Promise(resolve=>{
+    const overlay = document.getElementById('choiceOverlay');
+    const box = document.getElementById('choiceBtns');
+    document.getElementById('choiceText').textContent = text;
+    box.replaceChildren();
+    const finish = v => { overlay.classList.remove('show'); resolve(v); };
+    buttons.forEach(b=>{
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'action' + (b.primary ? ' primary' : '');
+      btn.textContent = b.label;
+      btn.addEventListener('click', ()=>finish(b.value));
+      box.append(btn);
+    });
+    overlay.onclick = e => { if(e.target === overlay) finish('cancel'); };
+    overlay.classList.add('show');
+  });
+}
+
+/* ---------- ورودی ---------- */
+function mergeInto(result){
+  const idMap = {};
+  result.lists.forEach(l=>{
+    const same = state.lists.find(x=>x.name === l.name);
+    if(same){ idMap[l.id] = same.id; }
+    else{
+      const nl = { id: state.lists.some(x=>x.id === l.id) ? uid() : l.id, name:l.name, color:l.color };
+      state.lists.push(nl); idMap[l.id] = nl.id;
+    }
+  });
+  let added = 0;
+  result.entries.forEach(e=>{
+    if(state.entries.some(x=>x.title === e.title && x.code === e.code)) return;
+    const lists = (e.lists||[]).map(id=>idMap[id]).filter(Boolean);
+    state.entries.push({ id: state.entries.some(x=>x.id === e.id) ? uid() : e.id, title:e.title, code:e.code, lists });
+    added++;
+  });
+  return added;
 }
 
 async function importBackupFile(file){
-  const text = await file.text();
-  let result;
-  if(file.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{') || text.trim().startsWith('[')){
-    /* سازگاری با بکاپ JSON قدیمی */
-    const data = JSON.parse(text);
-    if(data && data.version === 2 && Array.isArray(data.lists) && Array.isArray(data.entries)){
-      result = {
-        lists: data.lists.filter(l=>l&&typeof l.name==='string').map((l,i)=>({ id:String(l.id||('list-'+i)), name:l.name, color:typeof l.color==='string'?l.color:pickColor(i) })),
-        entries: data.entries.map(sanitizeEntry).filter(Boolean),
-        exact:true
-      };
-    }else{
-      const arr = Array.isArray(data) ? data : (Array.isArray(data && data.entries) ? data.entries : null);
-      if(!arr) throw new Error('invalid json');
-      result = { lists: state.lists, entries: arr.map((x,i)=>({ id:String(x.id||('import-'+i)), title:x.title, code:x.code, lists:Array.isArray(x.lists)?x.lists:[] })).filter(x=>typeof x.title==='string'&&typeof x.code==='string'), exact:true };
-    }
+  const text = (await file.text()).replace(/^\uFEFF/,'');
+  const trimmed = text.trim();
+  const isJson = file.name.toLowerCase().endsWith('.json') || trimmed.startsWith('{') || trimmed.startsWith('[');
+  const result = isJson ? parseLegacyJson(text) : parseMarkdownBackup(text);
+
+  const choice = await askChoice(
+    `${result.entries.length} دستور و ${result.lists.length} فهرست در فایل پیدا شد. چه کنم؟`,
+    [
+      { label:'ادغام با موجودی', value:'merge', primary:true },
+      { label:'جایگزین کردن همه', value:'replace' },
+      { label:'انصراف', value:'cancel' }
+    ]);
+  if(choice === 'cancel') return;
+
+  if(choice === 'replace'){
+    state = { version:2, lists:result.lists, entries:result.entries };
+    toast(`بکاپ وارد شد: ${result.entries.length} دستور`);
   }else{
-    result = parseMarkdownBackup(text);
+    const added = mergeInto(result);
+    toast(`${added} دستور جدید اضافه شد`);
   }
-  const msg = result.exact
-    ? `بکاپ شامل ${result.entries.length} دستور و ${result.lists.length} فهرست است. محتوای فعلی جایگزین شود؟`
-    : `فایل Markdown شامل ${result.entries.length} دستور در ${result.lists.length} بخش شناسایی شد (جدول دستور/کاربرد). محتوای فعلی جایگزین شود؟`;
-  if(!confirm(msg)) return;
-  state = { version:2, lists:result.lists, entries:result.entries };
   activeFilter = 'all'; searchQuery = '';
   document.getElementById('searchInput').value = '';
   persist(); render();
-  alert('بکاپ با موفقیت وارد شد.');
 }
