@@ -2,10 +2,9 @@
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme', theme);
   const btn = document.getElementById('themeBtn');
-  btn.textContent = theme === 'light' ? '🌙' : '☀️';
-  btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+  if(btn) btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.content = theme === 'light' ? '#eef2f8' : '#0b1020';
+  if(meta) meta.content = theme === 'light' ? '#f4f6f9' : '#0d1117';
   try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
 }
 function initTheme(){
