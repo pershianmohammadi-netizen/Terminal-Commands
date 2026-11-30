@@ -109,6 +109,7 @@ del.innerHTML = `
 del.addEventListener('click', () => deleteEntry(item.id));
 
 controls.append(edit, del);
+    heading.append(main, controls);
 
     const box = document.createElement('div');
     box.className = 'code-box';
