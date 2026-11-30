@@ -1,26 +1,21 @@
-/* ================= categories.js — فهرست‌ها، تگ‌ها و رنگ عنوان ================= */
+/* ================= categories.js — فهرست‌ها، تگ‌ها و رنگ نوار عنوان ================= */
 function listById(id){ return state.lists.find(l=>l.id===id) || null; }
 function entryListObjects(entry){ return (entry.lists||[]).map(listById).filter(Boolean); }
 
+/* نوار عنوان به رنگ تگ‌های انتخاب‌شده: یک تگ = رنگ ساده، چند تگ = گرادیان */
 function titleBackgroundFor(entry){
   const objs = entryListObjects(entry);
   if(!objs.length) return null;
   if(objs.length === 1) return objs[0].color;
-  return `linear-gradient(110deg, ${objs.slice(0,3).map(o=>o.color).join(', ')})`;
+  return `linear-gradient(110deg, ${objs.slice(0,4).map(o=>o.color).join(', ')})`;
 }
 function applyTitleStyle(heading, entry){
   const bg = titleBackgroundFor(entry);
   if(!bg) return;
-  heading.style.background = bg;
   const objs = entryListObjects(entry);
   const lum = objs.reduce((s,o)=>s+relativeLuminance(o.color),0)/objs.length;
-  heading.style.color = lum > 0.55 ? '#0a1a14' : '#ffffff';
-  heading.style.borderRightColor = objs[0].color;
-  heading.querySelectorAll('.small').forEach(b=>{
-    b.style.background = lum > 0.55 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.18)';
-    b.style.color = lum > 0.55 ? '#0a1a14' : '#ffffff';
-    b.style.borderColor = lum > 0.55 ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.35)';
-  });
+  heading.style.background = bg;
+  heading.style.setProperty('--bar-fg', readableOnLuminance(lum));
 }
 
 function renderFilters(){
@@ -44,7 +39,7 @@ function renderFilters(){
   row.append(mk('بدون فهرست', 'none', null));
 }
 
-/* پنل مدیریت فهرست‌ها — پایین صفحه، زیر توضیحات */
+/* پنل مدیریت فهرست‌ها — پایین صفحه */
 function renderListsPanel(){
   const wrap = document.getElementById('listsList');
   wrap.replaceChildren();
@@ -57,19 +52,23 @@ function renderListsPanel(){
   state.lists.forEach(l=>{
     const row = document.createElement('div');
     row.className = 'list-row';
-    const dot = document.createElement('span');
-    dot.style.cssText = `width:12px;height:12px;border-radius:50%;background:${l.color};display:inline-block;flex-shrink:0`;
+
+    const color = document.createElement('input');
+    color.type = 'color'; color.value = l.color; color.className = 'color-input';
+    color.title = 'تغییر رنگ فهرست'; color.setAttribute('aria-label', 'رنگ فهرست ' + l.name);
+    color.addEventListener('change', ()=>{ l.color = color.value; persist(); render(); });
+
     const name = document.createElement('span');
     name.className = 'name';
-    name.append(dot, document.createTextNode(l.name));
+    name.textContent = l.name;
 
     const rename = document.createElement('button');
-    rename.className = 'small'; rename.textContent = 'تغییر نام';
+    rename.className = 'small'; rename.type = 'button'; rename.textContent = 'تغییر نام';
     rename.addEventListener('click', ()=>{
       const input = document.createElement('input');
-      input.type='text'; input.value = l.name;
+      input.type='text'; input.value = l.name; input.maxLength = 60;
       row.replaceChild(input, name);
-      input.focus();
+      input.focus(); input.select();
       let finished = false;   /* جلوگیری از اجرای دوباره از طریق blur */
       const done = ()=>{
         if(finished) return;
@@ -86,26 +85,31 @@ function renderListsPanel(){
     });
 
     const del = document.createElement('button');
-    del.className = 'small'; del.textContent = 'حذف';
+    del.className = 'small'; del.type = 'button'; del.textContent = 'حذف';
     del.addEventListener('click', ()=>{
-      if(!confirm(`فهرست «${l.name}» حذف شود؟ دستورها حذف نمی‌شوند ولی از این فهرست خارج می‌شوند.`)) return;
+      if(!confirm(`فهرست «${l.name}» حذف شود؟ دستورها حذف نمی‌شوند، فقط از این فهرست خارج می‌شوند.`)) return;
       state.lists = state.lists.filter(x=>x.id!==l.id);
       state.entries.forEach(e=>{ e.lists = (e.lists||[]).filter(id=>id!==l.id); });
       if(activeFilter === l.id) activeFilter = 'all';
       persist(); render();
     });
 
-    row.append(name, rename, del);
+    row.append(color, name, rename, del);
     wrap.append(row);
   });
 }
 
+/* ساخت فهرست جدید؛ شناسه‌ی فهرست ساخته‌شده را برمی‌گرداند (یا null) */
+function createList(name){
+  name = String(name||'').trim();
+  if(!name) return null;
+  if(state.lists.some(l=>l.name === name)){ toast('این نام قبلاً استفاده شده.'); return null; }
+  const list = { id: uid(), name, color: pickColor(state.lists.length) };
+  state.lists.push(list);
+  persist();
+  return list.id;
+}
 function addListFromInput(){
   const input = document.getElementById('newListName');
-  const name = input.value.trim();
-  if(!name) return;
-  if(state.lists.some(l=>l.name === name)){ alert('این نام قبلاً استفاده شده.'); return; }
-  state.lists.push({ id: uid(), name, color: pickColor(state.lists.length) });
-  input.value = '';
-  persist(); render();
+  if(createList(input.value)){ input.value = ''; render(); }
 }
