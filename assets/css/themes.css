@@ -1,0 +1,64 @@
+/* ===== themes.css — فونت وزیرمتن + تم شب/روز =====
+   اول از پوشه assets/fonts/Vazirmatn بارگذاری می‌شود (آفلاین)،
+   اگر فایل نبود از CDN. وزن‌ها: Light 300 · Regular 400 · Bold 700 */
+@font-face{
+  font-family:'Vazirmatn';font-weight:300;font-style:normal;font-display:swap;
+  src:url('../fonts/Vazirmatn/Vazirmatn-Light.woff2') format('woff2'),
+      url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Light.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Vazirmatn';font-weight:400;font-style:normal;font-display:swap;
+  src:url('../fonts/Vazirmatn/Vazirmatn-Regular.woff2') format('woff2'),
+      url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Vazirmatn';font-weight:700;font-style:normal;font-display:swap;
+  src:url('../fonts/Vazirmatn/Vazirmatn-Bold.woff2') format('woff2'),
+      url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+}
+
+/* ---- حالت شب (پیش‌فرض) ---- */
+:root{
+  --bg:#0d1117;
+  --surface:#151b23;
+  --surface-2:#1b232d;
+  --code-bg:#0a0e14;
+  --border:#263140;
+  --text:#e8eef6;
+  --muted:#8a97a8;
+  --accent:#2dd4bf;
+  --accent-ink:#04201c;
+  --danger:#ff7b7b;
+  --input-bg:#0f151c;
+  --input-border:#314053;
+  --chip-bg:#1b2430;
+  --chip-border:#2f3d4f;
+  --mark-bg:#facc15;
+  --mark-ink:#1a1400;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --font:'Vazirmatn',Tahoma,'Segoe UI',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,'JetBrains Mono',Consolas,Menlo,monospace;
+  color-scheme:dark;
+}
+
+/* ---- حالت روز ---- */
+:root[data-theme="light"]{
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --surface-2:#f0f3f8;
+  --code-bg:#f8fafc;
+  --border:#d9e0ea;
+  --text:#141a23;
+  --muted:#5d6b7e;
+  --accent:#0f9488;
+  --accent-ink:#ffffff;
+  --danger:#c93a3a;
+  --input-bg:#ffffff;
+  --input-border:#c4cedb;
+  --chip-bg:#eef2f7;
+  --chip-border:#cfd8e4;
+  --mark-bg:#fde68a;
+  --mark-ink:#2a1f00;
+  --shadow:0 10px 30px rgba(20,30,50,.14);
+  color-scheme:light;
+}
