@@ -1,50 +1,71 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0d1117">
 <title>دفترچه دستورات ترمینال</title>
+<script>
+/* تنظیم تم قبل از رندر تا چشمک نزند */
+try{
+  var t = localStorage.getItem('termux-command-notebook-theme');
+  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}
+</script>
 <link rel="stylesheet" href="assets/css/themes.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
+
+<button class="theme-fab" id="themeBtn" aria-pressed="false" aria-label="تغییر حالت روشن/تاریک" title="حالت روز / شب">
+  <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+
 <main>
 <header>
   <h1>دفترچه دستورات ترمینال</h1>
-  <p>دستورهای ترموکس و PowerShell را ذخیره کن، فهرست‌بندی و جستجو کن، بکاپ Markdown بگیر.</p>
+  <p>دستورهای ترموکس و PowerShell را ذخیره، فهرست‌بندی و جستجو کن.</p>
 </header>
 
 <div class="toolbar">
-  <button class="action" id="exportBtn">دانلود بکاپ (md)</button>
-  <button class="action" id="importBtn">وارد کردن بکاپ</button>
-  <input id="backupFile" type="file" accept=".md,.markdown,.json,text/markdown,application/json">
+  <button class="action" id="exportBtn" type="button">دانلود بکاپ (md)</button>
+  <button class="action" id="importBtn" type="button">وارد کردن بکاپ</button>
+  <input id="backupFile" type="file" accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json,application/octet-stream">
 </div>
 
-<div class="search-wrap">
-  <input class="search-input" id="searchInput" type="text" placeholder="جستجو در عنوان و کد (هر جای کلمه)..." autocomplete="off" spellcheck="false">
+<div class="sticky-bar">
+  <div class="search-box">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input class="search-input" id="searchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="جستجو: ابتدای کلمه‌ها را بنویس، مثلاً «pkg up»" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="clear-btn" id="clearSearch" type="button" aria-label="پاک کردن جستجو">×</button>
+  </div>
+  <div class="filter-row" id="filterRow"></div>
 </div>
-<div class="filter-row" id="filterRow"></div>
+<div class="count-info" id="countInfo"></div>
 
 <div id="entries"></div>
 
-<!-- فهرست و تگ‌ها: پایین صفحه، زیر دستورها و توضیحات -->
 <section class="panel-box" id="listsPanel">
   <h3>فهرست‌ها و تگ‌ها</h3>
   <div id="listsList"></div>
-  <div class="toolbar" style="margin-bottom:0">
-    <input type="text" id="newListName" placeholder="نام فهرست جدید...">
-    <button class="action primary" id="addListBtn">افزودن فهرست</button>
+  <div class="add-list-row">
+    <input type="text" id="newListName" placeholder="نام فهرست جدید..." maxlength="60">
+    <button class="action primary" id="addListBtn" type="button">افزودن فهرست</button>
   </div>
 </section>
 
-<p class="notice">دستورها خودکار در حافظه همین مرورگر ذخیره می‌شوند. بکاپ با فرمت Markdown (.md) دانلود می‌شود و همان فایل برای ایمپورت استفاده می‌شود.</p>
+<p class="notice">دستورها خودکار در حافظه همین مرورگر ذخیره می‌شوند. بکاپ به‌صورت فایل Markdown (.md) در پوشه «دانلودها» ذخیره می‌شود و برای بازیابی همان فایل را وارد کن.</p>
 </main>
 
-<button class="theme-fab" id="themeBtn" aria-pressed="false" aria-label="تغییر حالت روشن/تاریک" title="حالت روشن/تاریک">☀️</button>
-<button class="fab" id="addBtn" aria-label="افزودن دستور" title="افزودن دستور">+</button>
+<button class="fab" id="addBtn" type="button" aria-label="افزودن دستور" title="افزودن دستور">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  <span class="fab-label">دستور جدید</span>
+</button>
 
+<!-- ویرایشگر دستور -->
 <div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
   <div class="dialog">
     <h2 id="dialogTitle">افزودن دستور جدید</h2>
@@ -52,9 +73,13 @@
       <label for="entryTitle">عنوان / کاربرد دستور</label>
       <input type="text" id="entryTitle" maxlength="120" placeholder="مثلاً: به‌روزرسانی همه نرم‌افزارها" required>
       <label for="entryCode">کد یا دستور</label>
-      <textarea id="entryCode" placeholder="مثلاً: winget upgrade --all" required spellcheck="false"></textarea>
+      <textarea id="entryCode" placeholder="مثلاً: winget upgrade --all" required spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
       <label>فهرست‌ها (تگ)</label>
       <div class="checklist" id="entryLists"></div>
+      <div class="quick-list">
+        <input type="text" id="quickList" placeholder="ساخت فهرست جدید همین‌جا..." maxlength="60">
+        <button class="action" type="button" id="quickListBtn">افزودن</button>
+      </div>
       <div class="dialog-actions">
         <button class="action primary" type="submit">ذخیره دستور</button>
         <button class="action" type="button" id="cancelBtn">انصراف</button>
@@ -62,6 +87,17 @@
     </form>
   </div>
 </div>
+
+<!-- پنجره انتخاب هنگام وارد کردن بکاپ -->
+<div class="overlay" id="choiceOverlay" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+  <div class="dialog">
+    <h2 id="choiceTitle">وارد کردن بکاپ</h2>
+    <p id="choiceText"></p>
+    <div class="dialog-actions" id="choiceBtns"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/storage.js"></script>
 <script src="assets/js/theme.js"></script>
