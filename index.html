@@ -29,12 +29,47 @@ try{
   <h1>دفترچه دستورات ترمینال</h1>
   <p>دستورهای ترموکس و PowerShell را ذخیره، فهرست‌بندی و جستجو کن.</p>
 </header>
+<!-- منوی کناری -->
+<button class="menu-toggle" id="menuToggle" type="button"
+        aria-label="باز کردن منو" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round">
+    <path d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
 
-<div class="toolbar">
-  <button class="action" id="exportBtn" type="button">دانلود بکاپ (md)</button>
-  <button class="action" id="importBtn" type="button">وارد کردن بکاپ</button>
-  <input id="backupFile" type="file" accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json,application/octet-stream">
-</div>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<aside class="side-menu" id="sideMenu">
+  <div class="menu-header">
+    <strong>مدیریت دفترچه</strong>
+    <button id="menuClose" type="button" aria-label="بستن منو">×</button>
+  </div>
+
+  <button class="menu-item" id="exportBtn" type="button">
+    <span>↓</span>
+    دانلود بکاپ
+  </button>
+
+  <button class="menu-item" id="importBtn" type="button">
+    <span>↑</span>
+    وارد کردن بکاپ
+  </button>
+
+  <div class="menu-divider"></div>
+
+  <button class="menu-item" id="menuAddBtn" type="button">
+    <span>＋</span>
+    افزودن دستور جدید
+  </button>
+
+  <input id="backupFile" type="file"
+    accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json,application/octet-stream">
+</aside>
+
+<body>
+
+</body>
 
 <div class="sticky-bar">
   <div class="search-box">
@@ -72,6 +107,16 @@ try{
     <form id="entryForm">
       <label for="entryTitle">عنوان / کاربرد دستور</label>
       <input type="text" id="entryTitle" maxlength="120" placeholder="مثلاً: به‌روزرسانی همه نرم‌افزارها" required>
+     <label for="entryDescription">توضیحات دستور (اختیاری)</label>
+
+<textarea
+  id="entryDescription"
+  class="description-input"
+  placeholder="توضیحات، نکات یا کاربرد این دستور را بنویس..."
+  spellcheck="true"
+  dir="rtl"
+  rows="3">
+</textarea>
       <label for="entryCode">کد یا دستور</label>
       <textarea id="entryCode" placeholder="مثلاً: winget upgrade --all" required spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
       <label>فهرست‌ها (تگ)</label>

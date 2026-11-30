@@ -153,6 +153,8 @@ function openEditor(id=null){
   const item = id ? state.entries.find(x=>x.id===id) : null;
   document.getElementById('dialogTitle').textContent = item ? 'ویرایش دستور' : 'افزودن دستور جدید';
   document.getElementById('entryTitle').value = item ? item.title : '';
+  document.getElementById('entryDescription').value =
+  item ? (item.description || '') : '';
   document.getElementById('entryCode').value = item ? item.code : '';
   document.getElementById('quickList').value = '';
   renderEditorLists(item ? (item.lists||[]) : []);
@@ -166,14 +168,26 @@ function closeEditor(){
 }
 function saveEntryFromForm(){
   const title = document.getElementById('entryTitle').value.trim();
+  const description = document.getElementById('entryDescription').value.trim();
   const code = document.getElementById('entryCode').value;
   if(!title || !code.trim()) return;
   const lists = selectedListIds();
   if(editingId){
     const item = state.entries.find(x=>x.id===editingId);
-    if(item){ item.title = title; item.code = code; item.lists = lists; }
+    if(item){
+  item.title = title;
+  item.description = description;
+  item.code = code;
+  item.lists = lists;
+}
   }else{
-    state.entries.unshift({ id: uid(), title, code, lists });
+    state.entries.unshift({
+  id: uid(),
+  title,
+  description,
+  code,
+  lists
+});
   }
   persist(); render(); closeEditor();
 }

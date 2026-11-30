@@ -45,9 +45,19 @@ function sanitizeList(l, i){
   return { id:String(l.id || ('list-'+i)), name:l.name.trim(), color:safeColor(l.color, i) };
 }
 function sanitizeEntry(x, idx){
-  if(!x || typeof x.title!=='string' || typeof x.code!=='string') return null;
-  const lists = Array.isArray(x.lists) ? x.lists.filter(l=>typeof l==='string') : [];
-  return { id:String(x.id || ('entry-'+Date.now()+'-'+idx)), title:x.title, code:x.code, lists };
+  if(!x || typeof x.title !== 'string' || typeof x.code !== 'string') return null;
+
+  const lists = Array.isArray(x.lists)
+    ? x.lists.filter(l => typeof l === 'string')
+    : [];
+
+  return {
+    id: String(x.id || ('entry-' + Date.now() + '-' + idx)),
+    title: x.title,
+    description: typeof x.description === 'string' ? x.description : '',
+    code: x.code,
+    lists
+  };
 }
 function loadState(){
   try{
