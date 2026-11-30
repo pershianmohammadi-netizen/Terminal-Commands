@@ -1,0 +1,563 @@
+/* =========================================================
+   components.css — کارت دستور، چیپس، دکمه، باکس ترمینال
+   ========================================================= */
+
+/* ---------- Buttons ---------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--chip-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, filter .15s ease;
+  white-space: nowrap;
+}
+.btn:hover{ filter: brightness(1.08); }
+.btn:active{ filter: brightness(.95); }
+.btn:disabled{ opacity: .5; cursor: not-allowed; }
+
+.btn.primary{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+}
+.btn.primary:hover{ filter: brightness(1.05); }
+
+.btn.danger{
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn.ghost{
+  background: transparent;
+  border-color: transparent;
+}
+.btn.ghost:hover{ background: var(--elev); }
+
+/* ---------- Icon buttons ---------- */
+.icon-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, filter .15s;
+}
+.icon-btn:hover{ background: var(--elev); }
+.icon-btn:active{ filter: brightness(.95); }
+.icon-btn.small{ width: 30px; height: 30px; border-radius: 8px; }
+
+.icon-btn img{
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  /* تصاویر SVG مونوکروم با currentColor هم‌رنگ می‌شوند اگر fill="currentColor" باشند */
+}
+.icon-btn.small img{ width: 16px; height: 16px; }
+
+/* اگر SVG ها fill="currentColor" داشته باشند این رنگ را می‌گیرند: */
+.icon-btn{ color: var(--text); }
+.icon-btn[aria-expanded="true"]{ border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Chips (فیلترها، تگ‌ها، فهرست‌ها) ---------- */
+.chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--chip-border);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  max-width: 100%;
+}
+.chip:hover{ filter: brightness(1.06); }
+.chip.active{
+  background: var(--chip-active-bg);
+  border-color: var(--accent);
+  color: var(--chip-active-fg);
+  font-weight: 600;
+}
+.chip .dot{
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.chip .label{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+.chip .count{
+  font-size: .72rem;
+  opacity: .75;
+  margin-inline-start: 2px;
+}
+
+/* شبکهٔ چیپس‌ها — ۲ یا ۴ ستون */
+.chip-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 720px){
+  .chip-grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Command card ---------- */
+.command-card{
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s ease, transform .15s ease;
+}
+.command-card:hover{ box-shadow: var(--shadow-md); }
+
+/* --- Title bar (colored by list color, soft) --- */
+.command-title{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-right: 4px solid var(--accent);
+  background: var(--title-bg, var(--panel-2));
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background .2s;
+}
+.command-title .title-text{
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.command-title .title-text strong{ font-weight: 700; }
+
+.command-title .tag-pill{
+  font-size: .66rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.command-title .chev{
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform .2s ease;
+  opacity: .8;
+}
+.command-card.open .command-title .chev{ transform: rotate(180deg); }
+
+/* --- Card body (collapsed by default) --- */
+.command-body{
+  display: none;
+  border-top: 1px solid var(--border-soft);
+  background: var(--panel);
+}
+.command-card.open .command-body{ display: block; }
+
+/* --- Terminal-style code box --- */
+.terminal{
+  position: relative;
+  background: var(--term-bg);
+  border-top: 1px solid var(--border-soft);
+  padding: 12px 14px 12px 46px; /* جای خط شماره در سمت چپ (RTL → راست واقعاً چپ است) */
+  direction: ltr;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--term-text);
+  overflow: auto;
+  max-height: 260px; /* اسکرول مستقل */
+  counter-reset: term-line;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.75em - 1px),
+    var(--term-line) calc(1.75em - 1px),
+    var(--term-line) 1.75em
+  );
+  background-position: 0 12px;
+  background-size: 100% calc(1.75em);
+  background-attachment: local;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.terminal::-webkit-scrollbar{ width: 8px; height: 8px; }
+.terminal::-webkit-scrollbar-thumb{
+  background: var(--border);
+  border-radius: 8px;
+}
+.terminal::-webkit-scrollbar-track{ background: transparent; }
+
+.terminal pre{
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+/* خط شماره (شماره‌گذاری با counter روی هر خط از پیش محاسبه‌شده در JS) */
+.terminal .line-numbers{
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--muted-2);
+  text-align: right;
+  user-select: none;
+  pointer-events: none;
+  opacity: .65;
+}
+
+/* نوار عنوان ترمینال (شبیه پنجره) */
+.terminal-bar{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--panel-2);
+  font-size: .78rem;
+  color: var(--muted);
+}
+.terminal-bar .dots{
+  display: inline-flex;
+  gap: 5px;
+  direction: ltr;
+}
+.terminal-bar .dots span{
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--border);
+}
+.terminal-bar .dots span:nth-child(1){ background: #ff5f57; }
+.terminal-bar .dots span:nth-child(2){ background: #febc2e; }
+.terminal-bar .dots span:nth-child(3){ background: #28c840; }
+.terminal-bar .env-name{
+  margin-inline-start: auto;
+  font-weight: 600;
+  color: var(--text);
+  font-size: .78rem;
+}
+.terminal-bar .copy-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--chip-border);
+  border-radius: 7px;
+  background: var(--chip-bg);
+  color: var(--text);
+  padding: 4px 9px;
+  font: inherit;
+  font-size: .72rem;
+  cursor: pointer;
+}
+.terminal-bar .copy-btn.copied{
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* --- Notes --- */
+.command-notes{
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.7;
+  max-height: 160px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* --- Card actions (icon buttons on title) --- */
+.command-actions{
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.command-actions .icon-btn{
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: rgba(0,0,0,.12);
+  border-color: transparent;
+}
+html[data-theme="light"] .command-actions .icon-btn{
+  background: rgba(0,0,0,.06);
+}
+
+/* ---------- Editor dialog internals ---------- */
+.dialog{
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dialog-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dialog-head h2{ font-size: 1.1rem; }
+
+.dialog label{
+  display: block;
+  font-size: .86rem;
+  color: var(--muted);
+  margin: 10px 0 5px;
+  font-weight: 500;
+}
+
+.dialog input[type="text"],
+.dialog input[type="search"],
+.dialog textarea,
+.dialog select{
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: .92rem;
+  outline: none;
+  transition: border-color .15s;
+}
+.dialog input:focus,
+.dialog textarea:focus,
+.dialog select:focus{ border-color: var(--accent); }
+
+.dialog textarea{
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* بخش کد برای هر محیط */
+.env-code-section{
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  margin-top: 10px;
+}
+.env-code-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: .86rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.env-code-head small{ font-weight: 400; font-size: .74rem; }
+
+.env-code-field{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.env-code-field label{
+  margin: 0;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.env-code-field textarea{
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12.5px;
+  direction: ltr;
+  text-align: left;
+  min-height: 72px;
+  max-height: 220px;
+  resize: vertical;
+}
+
+/* چک‌لیست فهرست‌ها در فرم */
+.checklist{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.checklist label{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin: 0;
+  font-size: .82rem;
+  cursor: pointer;
+  color: var(--text);
+}
+.checklist input{ accent-color: var(--accent); margin: 0; }
+
+.dialog-actions{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.dialog-actions .btn{ flex: 1; }
+
+/* ---------- Panel (lists manager) ---------- */
+.panel{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.panel-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.panel-head h2{ font-size: 1rem; }
+
+.lists-list{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.list-row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.list-row .name{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .9rem;
+  word-break: break-word;
+}
+.list-row .color-dot{
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+}
+.list-row input[type="text"]{
+  flex: 1;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: .88rem;
+}
+
+.panel-form{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.panel-form input{ flex: 1; min-width: 140px; }
+
+/* ---------- Empty state ---------- */
+.empty{
+  text-align: center;
+  padding: 40px 18px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+  background: var(--panel);
+  font-size: .9rem;
+}
+
+/* ---------- FAB ---------- */
+.fab{
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  z-index: 20;
+  transition: transform .15s ease, filter .15s;
+}
+.fab:hover{ filter: brightness(1.07); transform: translateY(-1px); }
+.fab:active{ transform: translateY(0); }
+.fab img{
+  width: 26px;
+  height: 26px;
+  /* برای تغییر رنگ، SVG باید fill="currentColor" باشد */
+}
+
+/* ---------- Overlay ---------- */
+.overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+  animation: fadeIn .18s ease;
+}
+html[data-theme="light"] .overlay{ background: rgba(40,30,10,.35); }
+
+@keyframes fadeIn{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
