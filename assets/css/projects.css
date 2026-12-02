@@ -1,0 +1,2763 @@
+/* =====================================================
+   TERMINAL COMMANDS V5
+   LEARNING PROJECTS STYLESHEET
+   Version: 5.0.0
+===================================================== */
+
+
+/* =====================================================
+   1. PROJECT VARIABLES
+===================================================== */
+
+:root {
+
+    --project-card-spacing: 16px;
+    --project-icon-size: 44px;
+    --project-step-size: 38px;
+
+}
+
+
+/* =====================================================
+   2. PROJECT PAGE HEADER
+===================================================== */
+
+.projects-page-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.projects-page-title {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+.projects-page-title h1 {
+
+    font-size: 23px;
+    font-weight: 800;
+
+    color: var(--text-primary);
+
+}
+
+.projects-page-title p {
+
+    font-size: 12px;
+
+    color: var(--text-muted);
+
+}
+
+.projects-header-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+/* =====================================================
+   3. PROJECT STATISTICS
+===================================================== */
+
+.project-statistics {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 25px;
+
+}
+
+.project-stat-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 16px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-stat-icon {
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: var(--radius-md);
+
+    font-size: 20px;
+
+}
+
+.project-stat-info {
+
+    min-width: 0;
+
+}
+
+.project-stat-info span {
+
+    display: block;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+.project-stat-info strong {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--text-primary);
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+}
+
+
+/* =====================================================
+   4. PROJECT TOOLBAR
+===================================================== */
+
+.projects-toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+}
+
+.projects-toolbar-right,
+.projects-toolbar-left {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+/* =====================================================
+   5. PROJECT SEARCH
+===================================================== */
+
+.project-search {
+
+    width: 300px;
+    max-width: 100%;
+
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 13px;
+
+    background: var(--input-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+    transition: var(--transition-fast);
+
+}
+
+.project-search:focus-within {
+
+    border-color: var(--border-focus);
+
+    box-shadow: 0 0 0 3px var(--primary-light);
+
+}
+
+.project-search-icon {
+
+    color: var(--text-muted);
+
+    font-size: 19px;
+
+}
+
+.project-search input {
+
+    width: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+}
+
+
+/* =====================================================
+   6. PROJECT FILTERS
+===================================================== */
+
+.project-filters {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-filter {
+
+    flex: 1;
+
+    min-width: 145px;
+
+}
+
+.project-filter label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+.project-filter select {
+
+    width: 100%;
+
+    height: 39px;
+
+}
+
+.project-clear-filters {
+
+    color: var(--danger);
+
+    background: transparent;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    padding: 9px;
+
+}
+
+
+/* =====================================================
+   7. PROJECT CATEGORY
+===================================================== */
+
+.project-categories {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+}
+
+.project-category {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-full);
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: var(--transition-fast);
+
+}
+
+.project-category:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+}
+
+.project-category.active {
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #ffffff;
+
+}
+
+.project-category-count {
+
+    font-size: 9px;
+
+    opacity: 0.8;
+
+}
+
+
+/* =====================================================
+   8. PROJECT CONTENT HEADER
+===================================================== */
+
+.projects-content-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+
+}
+
+.projects-results-count {
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+}
+
+.projects-view-options {
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 4px;
+
+    background: var(--bg-secondary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.projects-view-options button {
+
+    width: 33px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    border-radius: var(--radius-sm);
+
+}
+
+.projects-view-options button.active {
+
+    background: var(--card-bg);
+
+    color: var(--primary);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+/* =====================================================
+   9. PROJECT GRID
+===================================================== */
+
+.projects-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: var(--project-card-spacing);
+
+}
+
+.projects-container.list-view {
+
+    grid-template-columns: 1fr;
+
+}
+
+
+/* =====================================================
+   10. PROJECT CARD
+===================================================== */
+
+.project-card {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+    transition:
+        transform var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+.project-card:hover {
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+/* =====================================================
+   11. PROJECT CARD HEADER
+===================================================== */
+
+.project-card-header {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+
+}
+
+.project-card-main {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+.project-card-icon {
+
+    width: var(--project-icon-size);
+    height: var(--project-icon-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: var(--radius-md);
+
+    font-size: 21px;
+
+}
+
+.project-card-info {
+
+    min-width: 0;
+
+}
+
+.project-card-title {
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+
+}
+
+.project-card-subtitle {
+
+    margin-top: 5px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+.project-card-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================================
+   12. PROJECT DESCRIPTION
+===================================================== */
+
+.project-card-description {
+
+    margin-bottom: 15px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 3;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   13. PROJECT STATUS
+===================================================== */
+
+.project-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    border-radius: var(--radius-full);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+.project-status::before {
+
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+}
+
+.project-status.planned {
+
+    background: var(--info-light);
+
+    color: var(--info);
+
+}
+
+.project-status.in-progress {
+
+    background: var(--warning-light);
+
+    color: var(--warning);
+
+}
+
+.project-status.completed {
+
+    background: var(--success-light);
+
+    color: var(--success);
+
+}
+
+.project-status.paused {
+
+    background: var(--bg-tertiary);
+
+    color: var(--text-muted);
+
+}
+
+.project-status.archived {
+
+    background: var(--bg-tertiary);
+
+    color: var(--text-secondary);
+
+}
+
+
+/* =====================================================
+   14. PROJECT META
+===================================================== */
+
+.project-card-meta {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+}
+
+.project-meta-item {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+.project-meta-item .icon {
+
+    font-size: 13px;
+
+}
+
+
+/* =====================================================
+   15. PROJECT PROGRESS
+===================================================== */
+
+.project-progress {
+
+    margin-bottom: 15px;
+
+}
+
+.project-progress-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+}
+
+.project-progress-header span {
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+}
+
+.project-progress-header strong {
+
+    color: var(--primary);
+
+    font-size: 11px;
+
+}
+
+.project-progress-track {
+
+    width: 100%;
+
+    height: 7px;
+
+    overflow: hidden;
+
+    background: var(--bg-tertiary);
+
+    border-radius: var(--radius-full);
+
+}
+
+.project-progress-bar {
+
+    height: 100%;
+
+    width: 0;
+
+    background: var(--primary);
+
+    border-radius: var(--radius-full);
+
+    transition: width 0.3s ease;
+
+}
+
+
+/* =====================================================
+   16. PROJECT TAGS
+===================================================== */
+
+.project-card-tags {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-bottom: 14px;
+
+}
+
+.project-tag {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    background: var(--bg-tertiary);
+
+    color: var(--text-secondary);
+
+    border-radius: var(--radius-full);
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   17. PROJECT CARD FOOTER
+===================================================== */
+
+.project-card-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border-secondary);
+
+}
+
+.project-card-date {
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+}
+
+.project-card-footer-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+/* =====================================================
+   18. PROJECT LIST VIEW
+===================================================== */
+
+.projects-container.list-view .project-card {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.6fr);
+
+    gap: 15px;
+
+}
+
+.projects-container.list-view .project-card-header {
+
+    grid-column: 1;
+
+}
+
+.projects-container.list-view .project-card-description {
+
+    grid-column: 1;
+
+}
+
+.projects-container.list-view .project-progress {
+
+    grid-column: 2;
+
+    grid-row: 1 / span 2;
+
+}
+
+.projects-container.list-view .project-card-footer {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/* =====================================================
+   19. PROJECT EMPTY STATE
+===================================================== */
+
+.project-empty-state {
+
+    grid-column: 1 / -1;
+
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: var(--card-bg);
+
+    border: 1px dashed var(--border-secondary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-empty-icon {
+
+    font-size: 45px;
+
+    opacity: 0.55;
+
+}
+
+.project-empty-state h3 {
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+
+}
+
+.project-empty-state p {
+
+    max-width: 380px;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =====================================================
+   20. PROJECT DETAILS PAGE
+===================================================== */
+
+.project-details {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+}
+
+.project-details-header {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-details-title-group {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    min-width: 0;
+
+}
+
+.project-details-icon {
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: var(--radius-lg);
+
+    font-size: 25px;
+
+}
+
+.project-details-title {
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+
+}
+
+.project-details-subtitle {
+
+    margin-top: 7px;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+
+}
+
+.project-details-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================================
+   21. PROJECT NAVIGATION TABS
+===================================================== */
+
+.project-tabs {
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 5px;
+
+    overflow-x: auto;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+    scrollbar-width: thin;
+
+}
+
+.project-tab {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 10px 14px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    border-radius: var(--radius-md);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: var(--transition-fast);
+
+}
+
+.project-tab:hover {
+
+    color: var(--primary);
+
+}
+
+.project-tab.active {
+
+    background: var(--card-bg);
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.project-tab-content {
+
+    display: none;
+
+}
+
+.project-tab-content.active {
+
+    display: block;
+
+}
+
+
+/* =====================================================
+   22. PROJECT DOCUMENTATION
+===================================================== */
+
+.project-documentation {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 17px;
+
+}
+
+.project-document-section {
+
+    padding: 19px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-document-section-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 13px;
+
+}
+
+.project-document-section-icon {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: var(--radius-md);
+
+    font-size: 17px;
+
+}
+
+.project-document-section h3 {
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+.project-document-section p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 2.1;
+
+    overflow-wrap: anywhere;
+
+}
+
+.project-document-section ul {
+
+    padding-right: 20px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2.2;
+
+}
+
+
+/* =====================================================
+   23. PROJECT OBJECTIVES
+===================================================== */
+
+.project-objectives {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.project-objective-item {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 11px;
+
+    background: var(--bg-secondary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-objective-icon {
+
+    color: var(--success);
+
+    font-size: 16px;
+
+}
+
+.project-objective-item span {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   24. PROJECT REQUIREMENTS
+===================================================== */
+
+.project-requirements {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+.project-requirement-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-requirement-icon {
+
+    font-size: 18px;
+
+}
+
+.project-requirement-info strong {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+.project-requirement-info small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   25. PROJECT WORKFLOW
+===================================================== */
+
+.project-workflow {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 25px 15px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.workflow-node {
+
+    position: relative;
+
+    width: min(100%, 360px);
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 15px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+    z-index: 1;
+
+}
+
+.workflow-node-icon {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.workflow-node-info {
+
+    min-width: 0;
+
+}
+
+.workflow-node-info strong {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+.workflow-node-info small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+}
+
+.workflow-arrow {
+
+    color: var(--primary);
+
+    font-size: 19px;
+
+    line-height: 1;
+
+}
+
+
+/* =====================================================
+   26. PROJECT STEPS
+===================================================== */
+
+.project-steps {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+}
+
+.project-steps-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 5px;
+
+}
+
+.project-steps-header h3 {
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+}
+
+.project-step {
+
+    position: relative;
+
+    display: flex;
+
+    gap: 13px;
+
+    min-width: 0;
+
+}
+
+.project-step-indicator {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex-shrink: 0;
+
+}
+
+.project-step-number {
+
+    width: var(--project-step-size);
+    height: var(--project-step-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: 50%;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+.project-step.completed .project-step-number {
+
+    background: var(--success-light);
+
+    color: var(--success);
+
+    border-color: var(--success);
+
+}
+
+.project-step-line {
+
+    width: 2px;
+
+    flex: 1;
+
+    min-height: 35px;
+
+    margin-top: 5px;
+
+    background: var(--border-primary);
+
+}
+
+.project-step:last-child .project-step-line {
+
+    display: none;
+
+}
+
+.project-step-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+    margin-bottom: 5px;
+
+    padding: 16px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-step.completed .project-step-content {
+
+    border-right: 3px solid var(--success);
+
+}
+
+.project-step-header {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 10px;
+
+}
+
+.project-step-title {
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+.project-step-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    flex-shrink: 0;
+
+}
+
+.project-step-description {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2;
+
+}
+
+.project-step-meta {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+}
+
+.project-step-meta span {
+
+    padding: 4px 8px;
+
+    background: var(--bg-secondary);
+
+    color: var(--text-muted);
+
+    border-radius: var(--radius-full);
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   27. STEP EDITOR
+===================================================== */
+
+.project-step-editor {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+}
+
+.project-step-editor-section {
+
+    padding: 17px;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-step-editor-section h3 {
+
+    margin-bottom: 14px;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+/* =====================================================
+   28. STEP COMMANDS
+===================================================== */
+
+.project-step-commands {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.project-step-command {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-step-command-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.project-step-command-info strong {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+.project-step-command-info code {
+
+    display: block;
+
+    margin-top: 5px;
+
+    direction: ltr;
+
+    text-align: left;
+
+    font-family: monospace;
+
+    font-size: 10px;
+
+    color: var(--code-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+.project-step-command-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+/* =====================================================
+   29. LINKED COMMANDS
+===================================================== */
+
+.project-linked-commands {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.project-linked-command {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-linked-command-icon {
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-linked-command-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.project-linked-command-info strong {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+.project-linked-command-info small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   30. PROJECT MEDIA GALLERY
+===================================================== */
+
+.project-media {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 13px;
+
+}
+
+.project-media-item {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-media-item img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+
+}
+
+.project-media-item:hover img {
+
+    transform: scale(1.04);
+
+}
+
+.project-media-caption {
+
+    padding: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+
+    line-height: 1.7;
+
+}
+
+.project-media-actions {
+
+    position: absolute;
+
+    top: 8px;
+
+    left: 8px;
+
+    display: flex;
+
+    gap: 5px;
+
+}
+
+.project-media-actions button {
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--card-bg);
+
+    color: var(--text-primary);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+/* =====================================================
+   31. MEDIA UPLOAD
+===================================================== */
+
+.project-media-upload {
+
+    min-height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+
+    border: 2px dashed var(--border-secondary);
+
+    border-radius: var(--radius-lg);
+
+    color: var(--text-muted);
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: var(--transition-fast);
+
+}
+
+.project-media-upload:hover {
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+
+    background: var(--primary-light);
+
+}
+
+.project-media-upload-icon {
+
+    font-size: 32px;
+
+}
+
+.project-media-upload strong {
+
+    font-size: 12px;
+
+}
+
+.project-media-upload small {
+
+    font-size: 10px;
+
+}
+
+
+/* =====================================================
+   32. PROJECT PROBLEMS
+===================================================== */
+
+.project-problems {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+}
+
+.project-problem {
+
+    padding: 16px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-right: 4px solid var(--danger);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-problem-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+}
+
+.project-problem-title {
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+.project-problem p {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2;
+
+}
+
+
+/* =====================================================
+   33. PROJECT SOLUTIONS
+===================================================== */
+
+.project-solution {
+
+    margin-top: 12px;
+
+    padding: 13px;
+
+    background: var(--success-light);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-solution h4 {
+
+    margin-bottom: 7px;
+
+    color: var(--success);
+
+    font-size: 11px;
+
+}
+
+.project-solution p {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =====================================================
+   34. PROJECT WARNINGS
+===================================================== */
+
+.project-warning {
+
+    padding: 15px;
+
+    background: var(--warning-light);
+
+    border-right: 4px solid var(--warning);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-warning h4 {
+
+    margin-bottom: 7px;
+
+    color: var(--warning);
+
+    font-size: 12px;
+
+}
+
+.project-warning p {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2;
+
+}
+
+
+/* =====================================================
+   35. PROJECT NOTES
+===================================================== */
+
+.project-notes {
+
+    padding: 15px;
+
+    background: var(--info-light);
+
+    border-right: 4px solid var(--info);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-notes h4 {
+
+    margin-bottom: 7px;
+
+    color: var(--info);
+
+    font-size: 12px;
+
+}
+
+.project-notes p {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2;
+
+}
+
+
+/* =====================================================
+   36. PROJECT RESULTS
+===================================================== */
+
+.project-results {
+
+    padding: 20px;
+
+    background: var(--success-light);
+
+    border: 1px solid var(--success);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-results-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+}
+
+.project-results-icon {
+
+    font-size: 23px;
+
+}
+
+.project-results h3 {
+
+    color: var(--success);
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+}
+
+.project-results p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 2;
+
+}
+
+
+/* =====================================================
+   37. PROJECT EXPERIENCES
+===================================================== */
+
+.project-experiences {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.project-experience-item {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+}
+
+.project-experience-icon {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: var(--accent-light);
+
+    color: var(--accent);
+
+    border-radius: var(--radius-md);
+
+    font-size: 17px;
+
+}
+
+.project-experience-item p {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 2;
+
+}
+
+
+/* =====================================================
+   38. PROJECT EDITOR
+===================================================== */
+
+.project-editor {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+.project-editor-section {
+
+    padding: 19px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-lg);
+
+}
+
+.project-editor-section h3 {
+
+    margin-bottom: 16px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+}
+
+.project-editor-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+}
+
+.project-editor-grid .form-group {
+
+    margin-bottom: 0;
+
+}
+
+.project-editor-grid .full-width {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/* =====================================================
+   39. PROJECT EDITOR ACTIONS
+===================================================== */
+
+.project-editor-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border-primary);
+
+}
+
+
+/* =====================================================
+   40. PROJECT PAGINATION
+===================================================== */
+
+.project-pagination {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 25px;
+
+}
+
+.project-pagination button {
+
+    min-width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 9px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-primary);
+
+    border-radius: var(--radius-md);
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+}
+
+.project-pagination button.active {
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #ffffff;
+
+}
+
+
+/* =====================================================
+   41. RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .project-statistics {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .projects-container {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .project-media {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =====================================================
+   42. RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .projects-page-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+    .projects-header-actions {
+
+        width: 100%;
+
+    }
+
+    .projects-header-actions button {
+
+        flex: 1;
+
+    }
+
+    .project-statistics {
+
+        gap: 9px;
+
+    }
+
+    .project-stat-card {
+
+        padding: 12px;
+
+        gap: 9px;
+
+    }
+
+    .project-stat-icon {
+
+        width: 35px;
+        height: 35px;
+
+        font-size: 17px;
+
+    }
+
+    .project-stat-info strong {
+
+        font-size: 18px;
+
+    }
+
+    .projects-toolbar {
+
+        align-items: stretch;
+
+        flex-direction: column;
+
+    }
+
+    .projects-toolbar-right,
+    .projects-toolbar-left {
+
+        width: 100%;
+
+    }
+
+    .project-search {
+
+        width: 100%;
+
+    }
+
+    .project-filters {
+
+        align-items: stretch;
+
+        flex-direction: column;
+
+    }
+
+    .project-filter {
+
+        width: 100%;
+
+    }
+
+    .projects-container {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .projects-container.list-view .project-card {
+
+        display: flex;
+
+        flex-direction: column;
+
+    }
+
+    .project-media {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .project-editor-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .project-editor-grid .full-width {
+
+        grid-column: auto;
+
+    }
+
+    .project-details-header {
+
+        flex-direction: column;
+
+    }
+
+    .project-details-actions {
+
+        width: 100%;
+
+    }
+
+    .project-details-actions button {
+
+        flex: 1;
+
+    }
+
+    .project-requirements {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .project-step-header {
+
+        flex-direction: column;
+
+    }
+
+    .project-steps-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+}
+
+
+/* =====================================================
+   43. RESPONSIVE - SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .project-stat-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .project-card {
+
+        padding: 13px;
+
+    }
+
+    .project-card-header {
+
+        gap: 7px;
+
+    }
+
+    .project-card-icon {
+
+        width: 36px;
+        height: 36px;
+
+        font-size: 17px;
+
+    }
+
+    .project-details-title {
+
+        font-size: 16px;
+
+    }
+
+    .project-media {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .project-tabs {
+
+        gap: 2px;
+
+    }
+
+    .project-tab {
+
+        padding: 9px;
+
+        font-size: 10px;
+
+    }
+
+    .project-step {
+
+        gap: 8px;
+
+    }
+
+    .project-step-content {
+
+        padding: 12px;
+
+    }
+
+}
+
+
+/* =====================================================
+   44. ACCESSIBILITY
+===================================================== */
+
+.project-card:focus-within,
+.project-tab:focus-visible,
+.project-category:focus-visible,
+.project-media-upload:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card,
+    .project-media-item img,
+    .project-progress-bar {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   45. PRINT STYLES
+===================================================== */
+
+@media print {
+
+    .projects-toolbar,
+    .projects-header-actions,
+    .project-details-actions,
+    .project-card-actions,
+    .project-tabs,
+    .project-editor-actions,
+    .project-media-actions {
+
+        display: none !important;
+
+    }
+
+    .project-card,
+    .project-document-section,
+    .project-step-content {
+
+        break-inside: avoid;
+
+        box-shadow: none;
+
+        border: 1px solid #cccccc;
+
+    }
+
+    .projects-container {
+
+        display: block;
+
+    }
+
+    .project-details {
+
+        gap: 12px;
+
+    }
+
+    body {
+
+        background: #ffffff;
+
+        color: #000000;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF PROJECTS.CSS
+===================================================== */

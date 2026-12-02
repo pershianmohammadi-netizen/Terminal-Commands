@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111827">
+
+    <meta name="description"
+          content="Terminal Commands V5 - Personal Offline Knowledge Base">
+
+    <title>Terminal Commands V5</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/commands.css">
+    <link rel="stylesheet" href="assets/css/projects.css">
+
+</head>
+
+<body data-theme="dark">
+
+    <!-- =====================================
+         APPLICATION
+    ====================================== -->
+
+    <div id="app">
+
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="app-logo">
+                    <span>⌘</span>
+                </div>
+
+                <div class="app-title">
+
+                    <h2>Terminal</h2>
+
+                    <small>Commands V5</small>
+
+                </div>
+
+                <button
+                    id="sidebar-close"
+                    class="icon-button"
+                    aria-label="بستن منو">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="sidebar-navigation">
+
+                <div class="nav-section">
+
+                    <span class="nav-section-title">
+                        منوی اصلی
+                    </span>
+
+                    <button
+                        class="nav-item active"
+                        data-page="dashboard">
+
+                        <span class="nav-icon">⌂</span>
+
+                        <span>داشبورد</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- COMMAND LIBRARY -->
+
+                <div class="nav-section">
+
+                    <span class="nav-section-title">
+                        مدیریت دستورات
+                    </span>
+
+                    <button
+                        class="nav-item"
+                        data-page="commands">
+
+                        <span class="nav-icon">⌘</span>
+
+                        <span>کتابخانه دستورات</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="categories">
+
+                        <span class="nav-icon">▤</span>
+
+                        <span>دسته‌بندی‌ها</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="environments">
+
+                        <span class="nav-icon">▣</span>
+
+                        <span>محیط‌های اجرا</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="tags">
+
+                        <span class="nav-icon">◇</span>
+
+                        <span>تگ‌ها</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="lists">
+
+                        <span class="nav-icon">☷</span>
+
+                        <span>فهرست‌های اختصاصی</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="favorites">
+
+                        <span class="nav-icon">★</span>
+
+                        <span>علاقه‌مندی‌ها</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- LEARNING PROJECTS -->
+
+                <div class="nav-section">
+
+                    <span class="nav-section-title">
+                        پروژه‌های آموزشی
+                    </span>
+
+                    <button
+                        class="nav-item"
+                        data-page="projects">
+
+                        <span class="nav-icon">▣</span>
+
+                        <span>همه پروژه‌ها</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="project-categories">
+
+                        <span class="nav-icon">▤</span>
+
+                        <span>دسته‌بندی پروژه‌ها</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="project-steps">
+
+                        <span class="nav-icon">⇢</span>
+
+                        <span>مراحل پروژه‌ها</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- SYSTEM -->
+
+                <div class="nav-section">
+
+                    <span class="nav-section-title">
+                        سیستم
+                    </span>
+
+                    <button
+                        class="nav-item"
+                        data-page="backup">
+
+                        <span class="nav-icon">⇅</span>
+
+                        <span>پشتیبان‌گیری</span>
+
+                    </button>
+
+                    <button
+                        class="nav-item"
+                        data-page="settings">
+
+                        <span class="nav-icon">⚙</span>
+
+                        <span>تنظیمات</span>
+
+                    </button>
+
+                </div>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <div class="storage-status">
+
+                    <span class="status-indicator"></span>
+
+                    <div>
+
+                        <strong>حالت آفلاین</strong>
+
+                        <small>ذخیره‌سازی محلی</small>
+
+                    </div>
+
+                </div>
+
+                <div class="app-version">
+
+                    Terminal Commands V5
+
+                    <span>Version 5.0.0</span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
+        <main id="main-content" class="main-content">
+
+
+            <!-- HEADER -->
+
+            <header class="main-header">
+
+                <div class="header-right">
+
+                    <button
+                        id="sidebar-toggle"
+                        class="icon-button"
+                        aria-label="باز کردن منو">
+
+                        ☰
+
+                    </button>
+
+                    <div class="breadcrumb">
+
+                        <span>Terminal Commands</span>
+
+                        <span>/</span>
+
+                        <strong id="current-page-title">
+                            داشبورد
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-left">
+
+                    <div class="global-search">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="global-search"
+                            placeholder="جستجو در برنامه...">
+
+                        <kbd>Ctrl K</kbd>
+
+                    </div>
+
+
+                    <button
+                        id="theme-toggle"
+                        class="icon-button"
+                        title="تغییر تم">
+
+                        ☀
+
+                    </button>
+
+
+                    <button
+                        id="quick-add"
+                        class="primary-button">
+
+                        <span>＋</span>
+
+                        افزودن جدید
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTAINER -->
+
+            <div id="page-container">
+
+
+                <!-- =================================
+                     DASHBOARD
+                ================================== -->
+
+                <section
+                    id="page-dashboard"
+                    class="page active">
+
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>داشبورد</h1>
+
+                            <p>
+                                به فضای مدیریت دانش فنی خود خوش آمدید.
+                            </p>
+
+                        </div>
+
+                        <div class="dashboard-date">
+
+                            <span id="current-date"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATISTICS -->
+
+                    <div class="statistics-grid">
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon command-icon">
+                                ⌘
+                            </div>
+
+                            <div class="stat-info">
+
+                                <span>دستورات ذخیره‌شده</span>
+
+                                <strong id="total-commands">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon project-icon">
+                                ▣
+                            </div>
+
+                            <div class="stat-info">
+
+                                <span>پروژه‌های آموزشی</span>
+
+                                <strong id="total-projects">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon category-icon">
+                                ▤
+                            </div>
+
+                            <div class="stat-info">
+
+                                <span>دسته‌بندی‌ها</span>
+
+                                <strong id="total-categories">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon favorite-icon">
+                                ★
+                            </div>
+
+                            <div class="stat-info">
+
+                                <span>علاقه‌مندی‌ها</span>
+
+                                <strong id="total-favorites">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <section class="content-section">
+
+                        <div class="section-heading">
+
+                            <h2>دسترسی سریع</h2>
+
+                        </div>
+
+
+                        <div class="quick-actions-grid">
+
+
+                            <button
+                                class="quick-action-card"
+                                data-action="add-command">
+
+                                <span class="quick-icon">⌘</span>
+
+                                <strong>افزودن دستور</strong>
+
+                                <small>
+                                    ثبت دستور جدید در کتابخانه
+                                </small>
+
+                            </button>
+
+
+                            <button
+                                class="quick-action-card"
+                                data-action="add-project">
+
+                                <span class="quick-icon">▣</span>
+
+                                <strong>ایجاد پروژه</strong>
+
+                                <small>
+                                    ثبت پروژه آموزشی جدید
+                                </small>
+
+                            </button>
+
+
+                            <button
+                                class="quick-action-card"
+                                data-action="backup">
+
+                                <span class="quick-icon">⇅</span>
+
+                                <strong>تهیه پشتیبان</strong>
+
+                                <small>
+                                    ذخیره نسخه پشتیبان اطلاعات
+                                </small>
+
+                            </button>
+
+
+                            <button
+                                class="quick-action-card"
+                                data-action="search">
+
+                                <span class="quick-icon">⌕</span>
+
+                                <strong>جستجوی اطلاعات</strong>
+
+                                <small>
+                                    جستجو در دستورات و پروژه‌ها
+                                </small>
+
+                            </button>
+
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RECENT ACTIVITIES -->
+
+                    <div class="dashboard-columns">
+
+
+                        <section class="content-section">
+
+                            <div class="section-heading">
+
+                                <h2>آخرین دستورات</h2>
+
+                                <button
+                                    class="text-button"
+                                    data-page="commands">
+
+                                    مشاهده همه
+
+                                </button>
+
+                            </div>
+
+                            <div
+                                id="recent-commands"
+                                class="data-list">
+
+                                <div class="empty-state">
+
+                                    <span>⌘</span>
+
+                                    <p>
+                                        هنوز دستوری ثبت نشده است.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="content-section">
+
+                            <div class="section-heading">
+
+                                <h2>آخرین پروژه‌ها</h2>
+
+                                <button
+                                    class="text-button"
+                                    data-page="projects">
+
+                                    مشاهده همه
+
+                                </button>
+
+                            </div>
+
+                            <div
+                                id="recent-projects"
+                                class="data-list">
+
+                                <div class="empty-state">
+
+                                    <span>▣</span>
+
+                                    <p>
+                                        هنوز پروژه‌ای ثبت نشده است.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =================================
+                     COMMAND LIBRARY
+                ================================== -->
+
+                <section
+                    id="page-commands"
+                    class="page">
+
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>کتابخانه دستورات</h1>
+
+                            <p>
+                                مدیریت و سازمان‌دهی دستورات ترمینال.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="add-command-btn">
+
+                            ＋ افزودن دستور
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- COMMAND FILTERS -->
+
+                    <div class="filter-panel">
+
+                        <input
+                            type="search"
+                            id="command-search"
+                            placeholder="جستجوی دستور...">
+
+
+                        <select id="command-environment">
+
+                            <option value="">
+                                همه محیط‌ها
+                            </option>
+
+                            <option value="termux">
+                                Android / Termux
+                            </option>
+
+                            <option value="powershell">
+                                PowerShell
+                            </option>
+
+                            <option value="cmd">
+                                CMD
+                            </option>
+
+                            <option value="bash">
+                                Bash
+                            </option>
+
+                        </select>
+
+
+                        <select id="command-category">
+
+                            <option value="">
+                                همه دسته‌بندی‌ها
+                            </option>
+
+                        </select>
+
+
+                        <select id="command-sort">
+
+                            <option value="newest">
+                                جدیدترین
+                            </option>
+
+                            <option value="oldest">
+                                قدیمی‌ترین
+                            </option>
+
+                            <option value="alphabetical">
+                                ترتیب الفبایی
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- COMMAND LIST -->
+
+                    <div
+                        id="commands-container"
+                        class="commands-grid">
+
+                        <div class="empty-state">
+
+                            <span>⌘</span>
+
+                            <h3>کتابخانه خالی است</h3>
+
+                            <p>
+                                برای شروع، اولین دستور خود را ثبت کنید.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =================================
+                     CATEGORIES
+                ================================== -->
+
+                <section
+                    id="page-categories"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>دسته‌بندی دستورات</h1>
+
+                            <p>
+                                مدیریت گروه‌بندی دستورات ترمینال.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="add-category-btn">
+
+                            ＋ دسته‌بندی جدید
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="categories-container"
+                        class="cards-grid">
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ENVIRONMENTS
+                ================================== -->
+
+                <section
+                    id="page-environments"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>محیط‌های اجرا</h1>
+
+                            <p>
+                                مدیریت محیط‌های مختلف ترمینال.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="cards-grid">
+
+
+                        <article class="environment-card">
+
+                            <span>📱</span>
+
+                            <h3>Android / Termux</h3>
+
+                            <p>محیط ترمینال اندروید</p>
+
+                        </article>
+
+
+                        <article class="environment-card">
+
+                            <span>🪟</span>
+
+                            <h3>PowerShell</h3>
+
+                            <p>محیط خط فرمان ویندوز</p>
+
+                        </article>
+
+
+                        <article class="environment-card">
+
+                            <span>⌨</span>
+
+                            <h3>CMD</h3>
+
+                            <p>Windows Command Prompt</p>
+
+                        </article>
+
+
+                        <article class="environment-card">
+
+                            <span>🐧</span>
+
+                            <h3>Bash</h3>
+
+                            <p>محیط خط فرمان لینوکس</p>
+
+                        </article>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     TAGS
+                ================================== -->
+
+                <section
+                    id="page-tags"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>مدیریت تگ‌ها</h1>
+
+                            <p>
+                                سازمان‌دهی دستورات با برچسب‌های اختصاصی.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="add-tag-btn">
+
+                            ＋ تگ جدید
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="tags-container" class="tags-container">
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     CUSTOM LISTS
+                ================================== -->
+
+                <section
+                    id="page-lists"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>فهرست‌های اختصاصی</h1>
+
+                            <p>
+                                ساخت مجموعه‌های اختصاصی از دستورات.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="add-list-btn">
+
+                            ＋ فهرست جدید
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="lists-container" class="cards-grid">
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     FAVORITES
+                ================================== -->
+
+                <section
+                    id="page-favorites"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>علاقه‌مندی‌ها</h1>
+
+                            <p>
+                                دستورات منتخب شما.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="favorites-container"
+                        class="commands-grid">
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     LEARNING PROJECTS
+                ================================== -->
+
+                <section
+                    id="page-projects"
+                    class="page">
+
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>پروژه‌های آموزشی</h1>
+
+                            <p>
+                                آرشیو پروژه‌ها و تجربیات فنی.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="add-project-btn">
+
+                            ＋ پروژه جدید
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- PROJECT FILTERS -->
+
+                    <div class="filter-panel">
+
+                        <input
+                            type="search"
+                            id="project-search"
+                            placeholder="جستجوی پروژه...">
+
+
+                        <select id="project-category">
+
+                            <option value="">
+                                همه دسته‌بندی‌ها
+                            </option>
+
+                        </select>
+
+
+                        <select id="project-status">
+
+                            <option value="">
+                                همه وضعیت‌ها
+                            </option>
+
+                            <option value="planned">
+                                برنامه‌ریزی‌شده
+                            </option>
+
+                            <option value="in-progress">
+                                در حال انجام
+                            </option>
+
+                            <option value="completed">
+                                تکمیل‌شده
+                            </option>
+
+                            <option value="archived">
+                                بایگانی‌شده
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PROJECT LIST -->
+
+                    <div
+                        id="projects-container"
+                        class="projects-grid">
+
+
+                        <div class="empty-state">
+
+                            <span>▣</span>
+
+                            <h3>هنوز پروژه‌ای ثبت نشده است</h3>
+
+                            <p>
+                                اولین پروژه آموزشی خود را ایجاد کنید.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =================================
+                     PROJECT CATEGORIES
+                ================================== -->
+
+                <section
+                    id="page-project-categories"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>دسته‌بندی پروژه‌ها</h1>
+
+                            <p>
+                                مدیریت گروه‌بندی پروژه‌های آموزشی.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="primary-button"
+                            id="add-project-category-btn">
+
+                            ＋ دسته‌بندی جدید
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="project-categories-container"
+                        class="cards-grid">
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     PROJECT STEPS
+                ================================== -->
+
+                <section
+                    id="page-project-steps"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>مراحل پروژه‌ها</h1>
+
+                            <p>
+                                مشاهده و مدیریت مراحل ثبت‌شده پروژه‌ها.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="project-steps-container"
+                        class="steps-container">
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     BACKUP
+                ================================== -->
+
+                <section
+                    id="page-backup"
+                    class="page">
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>پشتیبان‌گیری و بازیابی</h1>
+
+                            <p>
+                                مدیریت نسخه‌های پشتیبان اطلاعات.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="backup-grid">
+
+
+                        <article class="backup-card">
+
+                            <span class="backup-icon">⇧</span>
+
+                            <h3>خروجی JSON</h3>
+
+                            <p>
+                                تهیه نسخه پشتیبان کامل از اطلاعات برنامه.
+                            </p>
+
+                            <button
+                                id="export-json"
+                                class="primary-button">
+
+                                دریافت بکاپ JSON
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="backup-card">
+
+                            <span class="backup-icon">▤</span>
+
+                            <h3>خروجی Markdown</h3>
+
+                            <p>
+                                تبدیل مستندات به فایل‌های Markdown.
+                            </p>
+
+                            <button
+                                id="export-markdown"
+                                class="secondary-button">
+
+                                خروجی Markdown
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="backup-card">
+
+                            <span class="backup-icon">⇩</span>
+
+                            <h3>بازیابی اطلاعات</h3>
+
+                            <p>
+                                واردکردن اطلاعات از فایل پشتیبان.
+                            </p>
+
+                            <label
+                                for="import-backup"
+                                class="secondary-button">
+
+                                انتخاب فایل بکاپ
+
+                            </label>
+
+                            <input
+                                type="file"
+                                id="import-backup"
+                                accept=".json,application/json"
+                                hidden>
+
+                        </article>
+
+
+                    </div>
+
+
+                    <div class="warning-box">
+
+                        <strong>⚠ نکته مهم</strong>
+
+                        <p>
+                            قبل از بازیابی اطلاعات، یک نسخه پشتیبان
+                            از داده‌های فعلی تهیه کنید.
+                        </p>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =================================
+                     SETTINGS
+                ================================== -->
+
+                <section
+                    id="page-settings"
+                    class="page">
+
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <h1>تنظیمات</h1>
+
+                            <p>
+                                تنظیمات شخصی‌سازی برنامه.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-container">
+
+
+                        <section class="settings-card">
+
+                            <h3>ظاهر برنامه</h3>
+
+                            <div class="setting-row">
+
+                                <div>
+
+                                    <strong>تم برنامه</strong>
+
+                                    <p>
+                                        انتخاب حالت نمایش.
+                                    </p>
+
+                                </div>
+
+
+                                <select id="theme-select">
+
+                                    <option value="dark">
+                                        تاریک
+                                    </option>
+
+                                    <option value="light">
+                                        روشن
+                                    </option>
+
+                                    <option value="system">
+                                        هماهنگ با سیستم
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="settings-card">
+
+                            <h3>ذخیره‌سازی</h3>
+
+                            <div class="setting-row">
+
+                                <div>
+
+                                    <strong>پایگاه داده محلی</strong>
+
+                                    <p>
+                                        IndexedDB
+                                    </p>
+
+                                </div>
+
+                                <span class="status-badge success">
+                                    فعال
+                                </span>
+
+                            </div>
+
+
+                            <div class="setting-row">
+
+                                <div>
+
+                                    <strong>ذخیره‌سازی تنظیمات</strong>
+
+                                    <p>
+                                        LocalStorage
+                                    </p>
+
+                                </div>
+
+                                <span class="status-badge success">
+                                    فعال
+                                </span>
+
+                            </div>
+
+                        </section>
+
+
+                        <section class="settings-card">
+
+                            <h3>اطلاعات برنامه</h3>
+
+                            <div class="setting-row">
+
+                                <strong>نام برنامه</strong>
+
+                                <span>Terminal Commands V5</span>
+
+                            </div>
+
+
+                            <div class="setting-row">
+
+                                <strong>نسخه</strong>
+
+                                <span>5.0.0</span>
+
+                            </div>
+
+
+                            <div class="setting-row">
+
+                                <strong>نوع ذخیره‌سازی</strong>
+
+                                <span>Offline / Local</span>
+
+                            </div>
+
+                        </section>
+
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
+            <footer class="main-footer">
+
+                <span>
+                    Terminal Commands V5
+                </span>
+
+                <span>
+                    Personal Offline Knowledge Base
+                </span>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+         MOBILE OVERLAY
+    ====================================== -->
+
+    <div
+        id="sidebar-overlay"
+        class="sidebar-overlay">
+    </div>
+
+
+    <!-- =====================================
+         COMMAND MODAL
+    ====================================== -->
+
+    <dialog id="command-modal" class="app-modal">
+
+        <form id="command-form">
+
+            <div class="modal-header">
+
+                <h2>افزودن دستور جدید</h2>
+
+                <button
+                    type="button"
+                    class="icon-button modal-close"
+                    data-close="command-modal">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <label for="command-title">
+                    عنوان دستور
+                </label>
+
+                <input
+                    type="text"
+                    id="command-title"
+                    name="title"
+                    required
+                    placeholder="مثلاً استخراج اطلاعات فایل">
+
+
+                <label for="command-code">
+                    دستور ترمینال
+                </label>
+
+                <textarea
+                    id="command-code"
+                    name="command"
+                    rows="3"
+                    dir="ltr"
+                    required
+                    placeholder="مثلاً ffmpeg -i input.mp4 output.mp3"></textarea>
+
+
+                <label for="command-env">
+                    محیط اجرا
+                </label>
+
+                <select
+                    id="command-env"
+                    name="environment"
+                    required>
+
+                    <option value="termux">
+                        Android / Termux
+                    </option>
+
+                    <option value="powershell">
+                        PowerShell
+                    </option>
+
+                    <option value="cmd">
+                        CMD
+                    </option>
+
+                    <option value="bash">
+                        Bash
+                    </option>
+
+                </select>
+
+
+                <label for="command-description">
+                    توضیحات
+                </label>
+
+                <textarea
+                    id="command-description"
+                    name="description"
+                    rows="3"></textarea>
+
+
+                <label for="command-example">
+                    مثال کاربردی
+                </label>
+
+                <textarea
+                    id="command-example"
+                    name="example"
+                    rows="2"
+                    dir="ltr"></textarea>
+
+
+                <label for="command-notes">
+                    نکات جانبی
+                </label>
+
+                <textarea
+                    id="command-notes"
+                    name="notes"
+                    rows="2"></textarea>
+
+
+                <label for="command-warnings">
+                    هشدارها
+                </label>
+
+                <textarea
+                    id="command-warnings"
+                    name="warnings"
+                    rows="2"></textarea>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button modal-close"
+                    data-close="command-modal">
+
+                    انصراف
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    ذخیره دستور
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =====================================
+         PROJECT MODAL
+    ====================================== -->
+
+    <dialog id="project-modal" class="app-modal">
+
+        <form id="project-form">
+
+            <div class="modal-header">
+
+                <h2>ایجاد پروژه آموزشی</h2>
+
+                <button
+                    type="button"
+                    class="icon-button modal-close"
+                    data-close="project-modal">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <label for="project-title">
+                    عنوان پروژه
+                </label>
+
+                <input
+                    type="text"
+                    id="project-title"
+                    name="title"
+                    required
+                    placeholder="عنوان پروژه">
+
+
+                <label for="project-description">
+                    معرفی پروژه
+                </label>
+
+                <textarea
+                    id="project-description"
+                    name="description"
+                    rows="4"></textarea>
+
+
+                <label for="project-objectives">
+                    اهداف پروژه
+                </label>
+
+                <textarea
+                    id="project-objectives"
+                    name="objectives"
+                    rows="3"></textarea>
+
+
+                <label for="project-requirements">
+                    ابزارها و پیش‌نیازها
+                </label>
+
+                <textarea
+                    id="project-requirements"
+                    name="requirements"
+                    rows="3"></textarea>
+
+
+                <label for="project-status-input">
+                    وضعیت پروژه
+                </label>
+
+                <select
+                    id="project-status-input"
+                    name="status">
+
+                    <option value="planned">
+                        برنامه‌ریزی‌شده
+                    </option>
+
+                    <option value="in-progress">
+                        در حال انجام
+                    </option>
+
+                    <option value="completed">
+                        تکمیل‌شده
+                    </option>
+
+                    <option value="archived">
+                        بایگانی‌شده
+                    </option>
+
+                </select>
+
+
+                <label for="project-notes">
+                    توضیحات و یادداشت‌ها
+                </label>
+
+                <textarea
+                    id="project-notes"
+                    name="notes"
+                    rows="3"></textarea>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-button modal-close"
+                    data-close="project-modal">
+
+                    انصراف
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    ذخیره پروژه
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =====================================
+         NOTIFICATION CONTAINER
+    ====================================== -->
+
+    <div
+        id="notification-container"
+        class="notification-container"
+        aria-live="polite">
+
+    </div>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script type="module" src="assets/js/app.js"></script>
+
+</body>
+
+</html>
