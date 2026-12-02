@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TermuxLab | آموزش تبدیل فیلم به متن</title>
+
+<style>
+
+/* =========================
+   THEME
+========================= */
+
+:root {
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --surface2: #f0f2f7;
+    --text: #202633;
+    --muted: #788294;
+    --border: #e4e8ef;
+
+    --blue: #4385ef;
+    --purple: #9870ed;
+    --green: #20ad82;
+    --cyan: #16a6b6;
+    --pink: #df6e9a;
+
+    --yellow-bg: #fff4c9;
+    --yellow-text: #795b15;
+
+    --code-bg: #171c25;
+    --code-text: #dce7f5;
+
+    --radius: 16px;
+}
+
+[data-theme="dark"] {
+    --bg: #191d25;
+    --surface: #232934;
+    --surface2: #2b3340;
+    --text: #e9edf5;
+    --muted: #9aa5b5;
+    --border: #343e4c;
+
+    --yellow-bg: #40371e;
+    --yellow-text: #f6d77c;
+
+    --code-bg: #11151c;
+    --code-text: #dce7f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    transition: background .3s, color .3s;
+    line-height: 1.9;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 5%;
+}
+
+.header-inner {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand span {
+    color: var(--blue);
+}
+
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container {
+    max-width: 1000px;
+    padding: 25px 18px 70px;
+    margin: auto;
+}
+
+.hero {
+    background: linear-gradient(
+        130deg,
+        #326cda,
+        #7955d6
+    );
+    color: white;
+    padding: 30px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.hero p {
+    margin: 5px 0;
+    opacity: .9;
+}
+
+.badge {
+    display: inline-block;
+    background: #ffffff24;
+    border: 1px solid #ffffff40;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   VIEW TABS
+========================= */
+
+.view-tabs {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 15px;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.view-tab {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    border-radius: 11px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.view-tab.active {
+    background: var(--blue);
+    color: white;
+}
+
+/* =========================
+   PAGE TRANSITION
+========================= */
+
+.view-page {
+    display: none;
+    animation: enter .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.view-page.active {
+    display: block;
+}
+
+@keyframes enter {
+
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 17px;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   TREE
+========================= */
+
+.tree {
+    background: var(--surface2);
+    padding: 20px;
+    border-radius: 14px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+}
+
+.tree pre {
+    margin: 0;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text);
+    min-width: max-content;
+}
+
+.tree .root {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.tree .step1 {
+    color: #4385ef;
+}
+
+.tree .step2 {
+    color: #a47af3;
+}
+
+.tree .step3 {
+    color: #24b88b;
+}
+
+/* =========================
+   STEP CARDS
+========================= */
+
+.step {
+    border-right: 5px solid var(--step-color);
+    position: relative;
+}
+
+.step-number {
+    display: inline-flex;
+    width: 35px;
+    height: 35px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: var(--step-color);
+    color: white;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.step.blue {
+    --step-color: #4385ef;
+}
+
+.step.purple {
+    --step-color: #9870ed;
+}
+
+.step.green {
+    --step-color: #20ad82;
+}
+
+/* =========================
+   CODE BOX
+========================= */
+
+.code-box {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 13px;
+    margin: 15px 0;
+    overflow: hidden;
+    direction: ltr;
+}
+
+.code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    background: #ffffff0b;
+    border-bottom: 1px solid #ffffff13;
+}
+
+.code-head span {
+    font-size: 12px;
+    color: #a8b7ca;
+}
+
+.copy-btn {
+    border: 1px solid #ffffff25;
+    color: white;
+    background: #ffffff12;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.copy-btn:hover {
+    background: #ffffff25;
+}
+
+.code-box pre {
+    padding: 17px;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+/* =========================
+   YELLOW NOTE
+========================= */
+
+.term-box {
+    background: var(--yellow-bg);
+    color: var(--yellow-text);
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin: 16px 0;
+    border-right: 4px solid #e8bb43;
+}
+
+.term-box strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   PROCESS
+========================= */
+
+.process {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.process-item {
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--surface2);
+}
+
+.process-item h3 {
+    font-size: 16px;
+}
+
+.process-item.video {
+    border-top: 4px solid var(--cyan);
+}
+
+.process-item.audio {
+    border-top: 4px solid var(--pink);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+td, th {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+}
+
+th {
+    background: var(--surface2);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+    .process {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .view-tab {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <div class="brand">
+            Terminal <span>Commands</span>
+        </div>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            ◐ تغییر تم
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <span class="badge">
+            پروژه آموزشی / تبدیل فرمت‌ها
+        </span>
+
+        <h1>پروژه TermuxLab</h1>
+
+        <h3>تبدیل فیلم ← صدا ← متن فارسی</h3>
+
+        <p>
+            اجرای خودکار روی گوشی اندروید با استفاده از
+            Termux، FFmpeg و Whisper.cpp
+        </p>
+
+    </section>
+
+
+    <!-- VIEW TABS -->
+
+    <nav class="view-tabs">
+
+        <button
+            class="view-tab active"
+            onclick="switchView('overview',this)"
+        >
+            ◈ دید کلی
+        </button>
+
+        <button
+            class="view-tab"
+            onclick="switchView('details',this)"
+        >
+            ☷ دید جزئی
+        </button>
+
+    </nav>
+
+
+    <!-- =====================
+         OVERVIEW
+    ====================== -->
+
+    <section id="overview" class="view-page active">
+
+        <div class="card">
+
+            <h2>معرفی پروژه</h2>
+
+            <p>
+                هدف پروژه این است که چندین فایل ویدیویی
+                را به‌صورت خودکار دریافت کنیم، صدای آن‌ها
+                را استخراج کنیم و سپس گفتار فارسی موجود
+                در فایل‌های صوتی را به متن تبدیل کنیم.
+            </p>
+
+            <div class="process">
+
+                <div class="process-item video">
+
+                    <h3>🎬 فیلم به صدا</h3>
+
+                    <p class="muted">
+                        استخراج صدای ویدیو با FFmpeg
+                    </p>
+
+                </div>
+
+                <div class="process-item audio">
+
+                    <h3>🎙 صدا به متن</h3>
+
+                    <p class="muted">
+                        تشخیص گفتار فارسی با Whisper.cpp
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TREE -->
+
+        <div class="card">
+
+            <h2>نمودار درختی پروژه TermuxLab</h2>
+
+            <p class="muted">
+                ساختار کلی مراحل نصب و اجرای پروژه
+            </p>
+
+            <div class="tree">
+
+<pre>
+<span class="root">TermuxLab</span>
+│
+├── <span class="step1">مرحله ۱: به‌روزرسانی ترموکس</span>
+│   └── pkg update -y && pkg upgrade -y
+│
+├── <span class="step2">مرحله ۲: آماده‌سازی ترموکس</span>
+│   │
+│   ├── نصب ابزارهای پایه
+│   │   ├── Git
+│   │   ├── Python
+│   │   └── FFmpeg
+│   │
+│   ├── نصب پیش‌نیازهای Whisper.cpp
+│   │   ├── CMake
+│   │   ├── Clang
+│   │   ├── Make
+│   │   └── Wget
+│   │
+│   ├── دریافت Whisper.cpp
+│   ├── کامپایل برنامه
+│   ├── دانلود مدل Small
+│   └── دسترسی حافظه گوشی
+│
+└── <span class="step3">مرحله ۳: اجرای فرایند تبدیل</span>
+    │
+    ├── فرایند اول: فیلم ← صدا
+    │   ├── دریافت ویدیوها
+    │   ├── پردازش با FFmpeg
+    │   └── ذخیره MP3
+    │
+    └── فرایند دوم: صدا ← متن فارسی
+        ├── دریافت MP3
+        ├── پردازش با Whisper.cpp
+        └── ذخیره TXT
+</pre>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOLDER STRUCTURE -->
+
+        <div class="card">
+
+            <h2>ساختار پوشه‌های ورودی و خروجی</h2>
+
+            <div class="tree">
+
+<pre>
+TermuxLab/
+└── Video/
+    │
+    ├── Input/
+    │   ├── video1.mp4
+    │   ├── video2.mkv
+    │   └── video3.avi
+    │
+    └── Output/
+        ├── video1.mp3
+        ├── video2.mp3
+        ├── video3.mp3
+        ├── video1.txt
+        ├── video2.txt
+        └── video3.txt
+</pre>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div class="card">
+
+            <h2>نتیجه نهایی پروژه</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>ابزار</th>
+                        <th>وظیفه</th>
+                    </tr>
+
+                    <tr>
+                        <td>Git</td>
+                        <td>دریافت پروژه</td>
+                    </tr>
+
+                    <tr>
+                        <td>Python</td>
+                        <td>اجرای اسکریپت‌ها</td>
+                    </tr>
+
+                    <tr>
+                        <td>FFmpeg</td>
+                        <td>تبدیل فیلم به صدا</td>
+                    </tr>
+
+                    <tr>
+                        <td>CMake</td>
+                        <td>آماده‌سازی کامپایل</td>
+                    </tr>
+
+                    <tr>
+                        <td>Clang</td>
+                        <td>کامپایل کد</td>
+                    </tr>
+
+                    <tr>
+                        <td>Make</td>
+                        <td>مدیریت ساخت برنامه</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wget</td>
+                        <td>دانلود فایل‌ها</td>
+                    </tr>
+
+                    <tr>
+                        <td>Whisper.cpp</td>
+                        <td>تبدیل گفتار فارسی به متن</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================
+         DETAILS
+    ====================== -->
+
+    <section id="details" class="view-page">
+
+
+        <!-- STEP 1 -->
+
+        <article class="card step blue">
+
+            <h2>
+                <span class="step-number">۱</span>
+                مرحله اول: به‌روزرسانی ترموکس
+            </h2>
+
+            <p>
+                ابتدا ترموکس را باز می‌کنیم و بسته‌ها
+                و مخازن نرم‌افزاری را به‌روزرسانی می‌کنیم.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>TERMUX / UPDATE</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>pkg update -y && pkg upgrade -y</code></pre>
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 2 -->
+
+        <article class="card step purple">
+
+            <h2>
+                <span class="step-number">۲</span>
+                مرحله دوم: آماده‌سازی ترموکس
+            </h2>
+
+            <p>
+                در این مرحله ابزارها، پیش‌نیازها و موتور
+                هوش مصنوعی را نصب و آماده می‌کنیم.
+            </p>
+
+
+            <h3>۲-۱. نصب ابزارهای پایه</h3>
+
+
+            <h4>✓ نصب Git</h4>
+
+            <p>
+                برای دریافت پروژه‌ها و کدهای موردنیاز
+                از گیت‌هاب استفاده می‌شود.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL GIT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install git -y</code></pre>
+            </div>
+
+
+            <h4>✓ نصب Python</h4>
+
+            <p>
+                برای اجرای اسکریپت‌ها و برنامه‌های
+                پایتونی استفاده می‌شود.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL PYTHON</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install python -y</code></pre>
+            </div>
+
+
+            <h4>✓ نصب FFmpeg</h4>
+
+            <p>
+                برای پردازش فایل‌های صوتی و تصویری
+                و استخراج صدای فیلم‌ها استفاده می‌شود.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL FFMPEG</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install ffmpeg -y</code></pre>
+            </div>
+
+
+            <h3>۲-۲. نصب ابزارهای موردنیاز Whisper.cpp</h3>
+
+            <div class="term-box">
+
+                <strong>Whisper.cpp چیست؟</strong>
+
+                یک موتور تشخیص گفتار مبتنی بر هوش مصنوعی
+                است که گفتار موجود در فایل‌های صوتی را
+                شناسایی کرده و به متن تبدیل می‌کند.
+
+                این موتور از زبان فارسی پشتیبانی می‌کند
+                و امکان اجرای آفلاین روی گوشی را دارد.
+
+            </div>
+
+
+            <h4>✓ نصب CMake</h4>
+
+            <p>
+                برای پیکربندی پروژه و آماده‌سازی
+                مراحل کامپایل استفاده می‌شود.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL CMAKE</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install cmake -y</code></pre>
+            </div>
+
+
+            <h4>✓ نصب Clang</h4>
+
+            <p>
+                کامپایلر موردنیاز برای تبدیل کدهای C و C++
+                به برنامه قابل اجرا است.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL CLANG</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install clang -y</code></pre>
+            </div>
+
+
+            <h4>✓ نصب Make</h4>
+
+            <p>
+                برای مدیریت و اجرای فرایند ساخت
+                و کامپایل برنامه استفاده می‌شود.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL MAKE</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install make -y</code></pre>
+            </div>
+
+
+            <h4>✓ نصب Wget</h4>
+
+            <p>
+                برای دانلود فایل‌های موردنیاز پروژه
+                استفاده می‌شود.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>INSTALL WGET</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>pkg install wget -y</code></pre>
+            </div>
+
+
+            <h3>۲-۳. دریافت Whisper.cpp</h3>
+
+            <p>
+                ابتدا وارد پوشه اصلی ترموکس می‌شویم.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>HOME DIRECTORY</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>cd ~</code></pre>
+            </div>
+
+            <p>
+                سپس پروژه را از گیت‌هاب دریافت می‌کنیم.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>CLONE PROJECT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>git clone https://github.com/ggml-org/whisper.cpp.git</code></pre>
+            </div>
+
+
+            <h3>۲-۴. کامپایل و آماده‌سازی Whisper.cpp</h3>
+
+            <div class="term-box">
+                <strong>کامپایل چیست؟</strong>
+
+                کامپایل فرایندی است که طی آن کدهای برنامه‌نویسی
+                به فایل‌های اجرایی قابل استفاده تبدیل می‌شوند.
+            </div>
+
+
+            <p>۱. ورود به پوشه پروژه</p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>ENTER PROJECT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>cd ~/whisper.cpp</code></pre>
+            </div>
+
+
+            <p>۲. ساخت محیط کامپایل</p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>CONFIGURE BUILD</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>cmake -B build</code></pre>
+            </div>
+
+
+            <p>۳. کامپایل برنامه</p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>BUILD PROJECT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>cmake --build build -j2</code></pre>
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>توضیح دستور -j2</strong>
+
+                این گزینه اجازه می‌دهد کامپایل با دو
+                فرایند هم‌زمان انجام شود.
+
+                افزایش تعداد فرایندها می‌تواند سرعت ساخت
+                را افزایش دهد، اما فشار بیشتری به پردازنده
+                و حافظه گوشی وارد می‌کند.
+
+            </div>
+
+
+            <h3>۲-۵. دانلود مدل هوش مصنوعی</h3>
+
+            <p>
+                در این پروژه از مدل چندزبانه Small
+                برای تشخیص گفتار فارسی استفاده می‌کنیم.
+            </p>
+
+            
+            <div class="code-box">
+                <div class="code-head">
+                    <span>DOWNLOAD SMALL MODEL</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>bash ./models/download-ggml-model.sh small</code></pre>
+            </div>
+
+
+            <h3>۲-۶. دسترسی به حافظه گوشی</h3>
+
+            <p>
+                برای خواندن ویدیوها و ذخیره فایل‌های خروجی،
+                دسترسی حافظه را فعال می‌کنیم.
+            </p>
+
+            <div class="code-box">
+                <div class="code-head">
+                    <span>STORAGE ACCESS</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+                <pre><code>termux-setup-storage</code></pre>
+            </div>
+
+            <div class="term-box">
+                <strong>نکته مهم</strong>
+
+                در پنجره‌ای که ظاهر می‌شود، مجوز دسترسی
+                به حافظه گوشی را تأیید کنید.
+            </div>
+
+        </article>
+
+
+        <!-- STEP 3 -->
+
+        <article class="card step green">
+
+            <h2>
+                <span class="step-number">۳</span>
+                مرحله سوم: اجرای فرایند تبدیل
+            </h2>
+
+            <p>
+                در این مرحله از ابزارهایی که قبلاً نصب
+                کرده‌ایم برای انجام دو فرایند اصلی استفاده می‌کنیم.
+            </p>
+
+
+            <!-- PROCESS 1 -->
+
+            <div class="process-item video">
+
+                <h3>🎬 فرایند اول: تبدیل فیلم به صدا (MP3)</h3>
+
+                <h4>۳-۱. ورود به پوشه ویدیوها</h4>
+
+                <p>
+                    تمام ویدیوهایی را که قصد تبدیل آن‌ها
+                    را داریم داخل پوشه Input قرار می‌دهیم.
+                </p>
+
+                <div class="code-box">
+                    <div class="code-head">
+                        <span>VIDEO INPUT</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+                    <pre><code>cd /storage/emulated/0/TermuxLab/Video/Input</code></pre>
+                </div>
+
+
+                <h4>۳-۲. تبدیل تمام ویدیوها به MP3</h4>
+
+                <p>
+                    با دستور زیر فایل‌های ویدیویی موجود
+                    در پوشه Input پردازش می‌شوند.
+                </p>
+
+                <div class="code-box">
+
+                    <div class="code-head">
+                        <span>VIDEO TO MP3</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+
+                    <pre><code>for file in *; do
+    [ -f "$file" ] || continue
+
+    ffmpeg -i "$file" -vn -q:a 2 \
+    "/storage/emulated/0/TermuxLab/Video/Output/${file%.*}.mp3"
+
+done</code></pre>
+
+                </div>
+
+                <div class="term-box">
+                    <strong>توضیح دستور</strong>
+
+                    <b>for file in *</b>
+
+                    فایل‌های موجود در پوشه را یکی‌یکی بررسی می‌کند.
+
+                    <br><br>
+
+                    <b>-vn</b>
+
+                    بخش تصویر را از خروجی حذف می‌کند.
+
+                    <br><br>
+
+                    <b>-q:a 2</b>
+
+                    کیفیت رمزگذاری صوتی MP3 را تنظیم می‌کند.
+
+                    <br><br>
+
+                    <b>${file%.*}</b>
+
+                    پسوند فایل اصلی را حذف می‌کند تا نام فایل
+                    صوتی مشابه ویدیوی اصلی باشد.
+                </div>
+
+                <h4>۳-۳. محل ذخیره فایل‌های صوتی</h4>
+
+                <div class="code-box">
+                    <div class="code-head">
+                        <span>OUTPUT DIRECTORY</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+                    <pre><code>/storage/emulated/0/TermuxLab/Video/Output</code></pre>
+                </div>
+
+            </div>
+
+
+            <!-- PROCESS 2 -->
+
+            <div class="process-item audio">
+
+                <h3>🎙 فرایند دوم: تبدیل صدا به متن فارسی (TXT)</h3>
+
+                <h4>۳-۴. ورود به پوشه Whisper.cpp</h4>
+
+                <div class="code-box">
+                    <div class="code-head">
+                        <span>WHISPER DIRECTORY</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+                    <pre><code>cd ~/whisper.cpp</code></pre>
+                </div>
+
+
+                <h4>۳-۵. بررسی آماده بودن موتور Whisper</h4>
+
+                <div class="code-box">
+                    <div class="code-head">
+                        <span>CHECK EXECUTABLE</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+                    <pre><code>ls build/bin/whisper-cli</code></pre>
+                </div>
+
+
+                <div class="term-box">
+                    <strong>نکته</strong>
+
+                    اگر مسیر فایل نمایش داده شد،
+                    فایل اجرایی Whisper در این مسیر وجود دارد.
+                </div>
+
+
+                <h4>۳-۶. تبدیل تمام فایل‌های MP3 به متن فارسی</h4>
+
+                <div class="code-box">
+
+                    <div class="code-head">
+                        <span>WHISPER BATCH TRANSCRIPTION</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+
+                    <pre><code>OUT="/storage/emulated/0/TermuxLab/Video/Output"
+
+for file in "$OUT"/*.mp3; do
+
+    [ -f "$file" ] || continue
+
+    echo "در حال تبدیل: $(basename "$file")"
+
+    ./build/bin/whisper-cli \
+        -m models/ggml-small.bin \
+        -f "$file" \
+        -l fa \
+        -otxt \
+        -of "${file%.mp3}"
+
+done</code></pre>
+
+                </div>
+
+
+                <h4>توضیح دستورها</h4>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <tr>
+                            <th>دستور</th>
+                            <th>کاربرد</th>
+                        </tr>
+
+                        <tr>
+                            <td>OUT</td>
+                            <td>تعیین مسیر پوشه فایل‌های صوتی</td>
+                        </tr>
+
+                        <tr>
+                            <td>for file</td>
+                            <td>بررسی فایل‌های MP3</td>
+                        </tr>
+
+                        <tr>
+                            <td>whisper-cli</td>
+                            <td>اجرای موتور تشخیص گفتار</td>
+                        </tr>
+
+                        <tr>
+                            <td>-m</td>
+                            <td>انتخاب مدل هوش مصنوعی</td>
+                        </tr>
+
+                        <tr>
+                            <td>-f</td>
+                            <td>تعیین فایل صوتی ورودی</td>
+                        </tr>
+
+                        <tr>
+                            <td>-l fa</td>
+                            <td>انتخاب زبان فارسی</td>
+                        </tr>
+
+                        <tr>
+                            <td>-otxt</td>
+                            <td>تولید خروجی متنی</td>
+                        </tr>
+
+                        <tr>
+                            <td>-of</td>
+                            <td>تعیین نام و مسیر خروجی</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+                <h4>۳-۷. محل ذخیره فایل‌های متنی</h4>
+
+                <p>
+                    فایل‌های متنی با همان نام فایل صوتی
+                    و پسوند TXT ذخیره می‌شوند.
+                </p>
+
+                <div class="code-box">
+
+                    <div class="code-head">
+                        <span>OUTPUT EXAMPLES</span>
+                        <button class="copy-btn">کپی کد</button>
+                    </div>
+
+                    <pre><code>video1.mp3  →  video1.txt
+video2.mp3  →  video2.txt
+video3.mp3  →  video3.txt</code></pre>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- IMPORTANT NOTES -->
+
+        <div class="card">
+
+            <h2>نکات مهم برای استفاده</h2>
+
+            <div class="term-box">
+                <strong>۱. نصب اولیه</strong>
+                مراحل اول و دوم فقط برای آماده‌سازی اولیه هستند.
+                برای استفاده‌های بعدی نیازی به تکرار آن‌ها نیست.
+            </div>
+
+            <div class="term-box">
+                <strong>۲. اینترنت</strong>
+                دانلود پروژه و مدل هوش مصنوعی به اینترنت نیاز دارد.
+                اما پس از آماده‌سازی، پردازش صوت با Whisper.cpp
+                می‌تواند به‌صورت آفلاین انجام شود.
+            </div>
+
+            <div class="term-box">
+                <strong>۳. حافظه گوشی</strong>
+                برای فایل‌های صوتی و ویدیویی طولانی،
+                فضای خالی کافی داشته باشید.
+            </div>
+
+            <div class="term-box">
+                <strong>۴. بازنویسی فایل‌ها</strong>
+                اگر فایل خروجی هم‌نام از قبل وجود داشته باشد،
+                ممکن است FFmpeg برای بازنویسی سؤال کند.
+            </div>
+
+            <div class="term-box">
+                <strong>۵. کیفیت تشخیص گفتار</strong>
+                کیفیت متن نهایی به وضوح صدا، لهجه،
+                نویز محیط و مدل انتخابی بستگی دارد.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    TermuxLab — Terminal Commands
+
+    <br>
+
+    آموزش تبدیل فیلم به متن فارسی
+
+</footer>
+
+
+<script>
+
+/* =========================
+   SWITCH VIEWS
+========================= */
+
+function switchView(id, button) {
+
+    document.querySelectorAll('.view-page')
+        .forEach(page => {
+            page.classList.remove('active');
+        });
+
+    document.querySelectorAll('.view-tab')
+        .forEach(tab => {
+            tab.classList.remove('active');
+        });
+
+    document.getElementById(id).classList.add('active');
+
+    button.classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+
+/* =========================
+   THEME
+========================= */
+
+function toggleTheme() {
+
+    const html = document.documentElement;
+
+    const current = html.dataset.theme;
+
+    const next = current === 'dark'
+        ? 'light'
+        : 'dark';
+
+    html.dataset.theme = next;
+
+    localStorage.setItem('theme', next);
+
+}
+
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme) {
+    document.documentElement.dataset.theme = savedTheme;
+}
+
+
+/* =========================
+   COPY CODE
+========================= */
+
+document.querySelectorAll('.copy-btn').forEach(button => {
+
+    button.addEventListener('click', async () => {
+
+        const code = button
+            .closest('.code-box')
+            .querySelector('code')
+            .innerText;
+
+        try {
+
+            await navigator.clipboard.writeText(code);
+
+            button.innerText = '✓ کپی شد';
+
+            setTimeout(() => {
+                button.innerText = 'کپی کد';
+            }, 1800);
+
+        } catch (error) {
+
+            button.innerText = 'کپی ناموفق';
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
