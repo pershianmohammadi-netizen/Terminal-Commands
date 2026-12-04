@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TermuxLab | آموزش تبدیل Excel به TSV و TXT</title>
+
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <div class="brand">
+            Terminal <span>Commands</span>
+        </div>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            ◐ تغییر تم
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <span class="badge">
+            پروژه آموزشی / پردازش فایل‌های Excel
+        </span>
+
+        <h1>پروژه TermuxLab</h1>
+
+        <h3>تبدیل Excel به جدول TSV و فایل TXT</h3>
+
+        <p>
+            آموزش استخراج اطلاعات فایل‌های Excel و تبدیل
+            آن‌ها به فایل متنی جدولی با استفاده از Python
+            و OpenPyXL در محیط Termux اندروید.
+        </p>
+
+    </section>
+
+
+    <!-- VIEW TABS -->
+
+    <nav class="view-tabs">
+
+        <button
+            class="view-tab active"
+            onclick="switchView('overview',this)"
+        >
+            ◈ دید کلی
+        </button>
+
+        <button
+            class="view-tab"
+            onclick="switchView('details',this)"
+        >
+            ☷ آموزش مرحله‌به‌مرحله
+        </button>
+
+    </nav>
+
+
+    <!-- =====================
+         OVERVIEW
+    ====================== -->
+
+    <section id="overview" class="view-page active">
+
+        <div class="card">
+
+            <h2>معرفی ابزار</h2>
+
+            <p>
+                این ابزار برای استخراج اطلاعات موجود در فایل‌های
+                Excel و ذخیره آن‌ها در قالب یک جدول متنی طراحی شده است.
+                در این فرایند، اطلاعات سلول‌ها خوانده می‌شوند و
+                با استفاده از Tab از یکدیگر جدا می‌شوند.
+            </p>
+
+            <p>
+                نتیجه کار یک فایل TXT است که ساختار داده‌های آن
+                از نوع TSV خواهد بود. این فایل را می‌توان با
+                ویرایشگرهای متنی یا نرم‌افزارهایی مانند Excel
+                و LibreOffice مشاهده و پردازش کرد.
+            </p>
+
+            <div class="process">
+
+                <div class="process-item excel">
+
+                    <h3>📊 فایل Excel</h3>
+
+                    <p class="muted">
+                        فرمت ورودی: XLSX
+                    </p>
+
+                    <p>
+                        دریافت اطلاعات سطرها و ستون‌ها
+                        از فایل صفحه‌گسترده.
+                    </p>
+
+                </div>
+
+                <div class="process-item txt">
+
+                    <h3>📄 فایل متنی TSV</h3>
+
+                    <p class="muted">
+                        فرمت خروجی: TXT
+                    </p>
+
+                    <p>
+                        ذخیره اطلاعات در قالب جدول متنی
+                        با جداکننده Tab.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORMAT -->
+
+        <div class="card">
+
+            <h2>قابلیت تبدیل فرمت‌ها</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>ویژگی</th>
+                        <th>مشخصات</th>
+                    </tr>
+
+                    <tr>
+                        <td>فرمت ورودی</td>
+                        <td>XLSX</td>
+                    </tr>
+
+                    <tr>
+                        <td>فرمت خروجی</td>
+                        <td>TXT</td>
+                    </tr>
+
+                    <tr>
+                        <td>ساختار اطلاعات</td>
+                        <td>TSV</td>
+                    </tr>
+
+                    <tr>
+                        <td>جداکننده ستون‌ها</td>
+                        <td>Tab</td>
+                    </tr>
+
+                    <tr>
+                        <td>کدگذاری</td>
+                        <td>UTF-8 BOM</td>
+                    </tr>
+
+                    <tr>
+                        <td>کتابخانه پردازش</td>
+                        <td>OpenPyXL</td>
+                    </tr>
+
+                    <tr>
+                        <td>زبان برنامه‌نویسی</td>
+                        <td>Python</td>
+                    </tr>
+
+                    <tr>
+                        <td>محیط اجرا</td>
+                        <td>Termux</td>
+                    </tr>
+
+                    <tr>
+                        <td>پشتیبانی از فارسی</td>
+                        <td>بله</td>
+                    </tr>
+
+                    <tr>
+                        <td>تبدیل چندفایلی</td>
+                        <td>بله</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="term-box">
+
+                <strong>تفاوت TXT و TSV چیست؟</strong>
+
+                TXT پسوند یک فایل متنی است؛ اما TSV نوعی
+                ساختار برای ذخیره اطلاعات جدولی است.
+
+                در TSV ستون‌ها با کاراکتر Tab از یکدیگر
+                جدا می‌شوند و هر سطر فایل نشان‌دهنده
+                یک ردیف از جدول است.
+
+                بنابراین خروجی این ابزار یک فایل TXT
+                با محتوای ساختاریافته TSV خواهد بود.
+
+            </div>
+
+        </div>
+
+
+        <!-- TREE -->
+
+        <div class="card">
+
+            <h2>نمودار درختی فرایند تبدیل</h2>
+
+            <p class="muted">
+                نمای کلی مراحل آماده‌سازی، دریافت فایل و تبدیل اطلاعات
+            </p>
+
+            <div class="tree">
+
+<pre>
+<span class="root">TermuxLab</span>
+│
+├── <span class="step1">مرحله ۱: آماده‌سازی Termux</span>
+│   ├── به‌روزرسانی بسته‌ها
+│   ├── نصب Python
+│   ├── نصب OpenPyXL
+│   └── فعال‌سازی دسترسی حافظه
+│
+├── <span class="step2">مرحله ۲: آماده‌سازی پوشه‌ها</span>
+│   ├── Documents/input
+│   ├── Documents/output
+│   ├── Personal Script
+│   └── Tools
+│
+├── <span class="step3">مرحله ۳: ساخت اسکریپت تبدیل</span>
+│   ├── دریافت فایل XLSX
+│   ├── خواندن Sheetها
+│   ├── استخراج سلول‌ها
+│   ├── جداسازی ستون‌ها با Tab
+│   └── ذخیره TXT
+│
+└── <span class="step1">مرحله ۴: بررسی خروجی</span>
+    ├── مشاهده فایل‌های TXT
+    ├── بررسی اطلاعات جدولی
+    └── استفاده در Excel یا ابزارهای دیگر
+</pre>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOLDER STRUCTURE -->
+
+        <div class="card">
+
+            <h2>ساختار پوشه‌های پروژه</h2>
+
+            <p>
+                برای مدیریت منظم فایل‌ها، ورودی‌ها، خروجی‌ها،
+                اسکریپت‌ها و مستندات را در پوشه‌های جداگانه قرار می‌دهیم.
+            </p>
+
+            <div class="tree">
+
+<pre>
+<span class="root">TermuxLab/</span>
+│
+├── Tools/
+│   └── Excel_to_TSV_Documentation.md
+│
+├── Personal Script/
+│   ├── excel_to_tsv.py
+│   └── README.md
+│
+└── Documents/
+    │
+    ├── input/
+    │   └── standard.xlsx
+    │
+    └── output/
+        └── standard.txt
+</pre>
+
+            </div>
+
+            <div class="term-box">
+
+                <strong>نکته درباره مسیرها</strong>
+
+                در این آموزش تمام مسیرها از حافظه داخلی گوشی
+                و پوشه TermuxLab استفاده می‌کنند.
+
+                فایل نمونه ورودی در مسیر زیر قرار می‌گیرد:
+
+                <br><br>
+
+                <b dir="ltr">
+                /storage/emulated/0/TermuxLab/Documents/input/
+                </b>
+
+                <br><br>
+
+                نتیجه تبدیل نیز در مسیر زیر ذخیره می‌شود:
+
+                <br><br>
+
+                <b dir="ltr">
+                /storage/emulated/0/TermuxLab/Documents/output/
+                </b>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLS -->
+
+        <div class="card">
+
+            <h2>ابزارهای موردنیاز</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>ابزار</th>
+                        <th>وظیفه</th>
+                    </tr>
+
+                    <tr>
+                        <td>Termux</td>
+                        <td>محیط اجرای دستورات لینوکس در اندروید</td>
+                    </tr>
+
+                    <tr>
+                        <td>Python</td>
+                        <td>اجرای اسکریپت تبدیل</td>
+                    </tr>
+
+                    <tr>
+                        <td>OpenPyXL</td>
+                        <td>خواندن اطلاعات فایل‌های XLSX</td>
+                    </tr>
+
+                    <tr>
+                        <td>CSV Module</td>
+                        <td>ساخت فایل متنی با جداکننده Tab</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- FINAL RESULT -->
+
+        <div class="card">
+
+            <h2>نمونه نتیجه تبدیل</h2>
+
+            <p>
+                فرض می‌کنیم فایل ورودی ما دارای سه ستون
+                نام، نام خانوادگی و سن است.
+            </p>
+
+            <h3>اطلاعات فایل Excel</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>سن</th>
+                    </tr>
+
+                    <tr>
+                        <td>علی</td>
+                        <td>محمدی</td>
+                        <td>۲۵</td>
+                    </tr>
+
+                    <tr>
+                        <td>رضا</td>
+                        <td>احمدی</td>
+                        <td>۳۰</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <h3>محتوای فایل TXT با ساختار TSV</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>standard.txt</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>نام        نام خانوادگی        سن
+علی        محمدی        25
+رضا        احمدی        30</code></pre>
+
+            </div>
+
+            <div class="term-box">
+
+                <strong>نکته</strong>
+
+                فاصله میان ستون‌ها در این مثال، کاراکتر واقعی Tab
+                است؛ نه چند فاصله معمولی.
+
+                به همین دلیل نرم‌افزارهای سازگار با TSV
+                می‌توانند ستون‌ها را به‌درستی تشخیص دهند.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================
+         DETAILS
+    ====================== -->
+
+    <section id="details" class="view-page">
+
+
+        <!-- STEP 1 -->
+
+        <article class="card step blue">
+
+            <h2>
+                <span class="step-number">۱</span>
+                مرحله اول: آماده‌سازی Termux
+            </h2>
+
+            <p>
+                ابتدا باید محیط Termux را آماده کنیم.
+                برای این کار بسته‌های نرم‌افزاری را به‌روزرسانی
+                کرده و Python و کتابخانه OpenPyXL را نصب می‌کنیم.
+            </p>
+
+
+            <h3>۱-۱. به‌روزرسانی بسته‌ها</h3>
+
+            <p>
+                این دستور فهرست بسته‌ها را به‌روزرسانی می‌کند
+                و نسخه‌های نصب‌شده را ارتقا می‌دهد.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>TERMUX / UPDATE</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>pkg update -y && pkg upgrade -y</code></pre>
+
+            </div>
+
+
+            <h3>۱-۲. نصب Python</h3>
+
+            <p>
+                Python زبان برنامه‌نویسی مورد استفاده
+                برای اجرای اسکریپت تبدیل فایل‌های Excel است.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>INSTALL PYTHON</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>pkg install python -y</code></pre>
+
+            </div>
+
+
+            <h3>۱-۳. نصب OpenPyXL</h3>
+
+            <p>
+                کتابخانه OpenPyXL امکان خواندن و پردازش
+                فایل‌های Excel با پسوند XLSX را فراهم می‌کند.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>INSTALL OPENPYXL</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>pip install openpyxl</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>OpenPyXL چه کاری انجام می‌دهد؟</strong>
+
+                این کتابخانه می‌تواند فایل‌های Excel را باز کند،
+                Sheetهای موجود در آن‌ها را بخواند و اطلاعات
+                سلول‌ها را در اختیار برنامه پایتون قرار دهد.
+
+                در این پروژه از آن برای استخراج داده‌ها
+                و انتقال آن‌ها به ساختار TSV استفاده می‌کنیم.
+
+            </div>
+
+
+            <h3>۱-۴. فعال‌سازی دسترسی حافظه گوشی</h3>
+
+            <p>
+                برای دسترسی Termux به حافظه داخلی اندروید
+                باید مجوز ذخیره‌سازی را فعال کنیم.
+            </p>
+
+            <div class="code-box">
+
+                  <div class="code-head">
+                    <span>STORAGE ACCESS</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>termux-setup-storage</code></pre>
+
+            </div>
+
+            <div class="term-box">
+
+                <strong>نکته مهم</strong>
+
+                پس از اجرای دستور، پنجره درخواست مجوز اندروید
+                نمایش داده می‌شود.
+
+                دسترسی موردنیاز را تأیید کنید تا Termux
+                بتواند فایل‌های موجود در حافظه داخلی را بخواند
+                و در پوشه‌های مجاز ذخیره کند.
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 2 -->
+
+        <article class="card step purple">
+
+            <h2>
+                <span class="step-number">۲</span>
+                مرحله دوم: ساخت پوشه‌های پروژه
+            </h2>
+
+            <p>
+                در این مرحله ساختار پوشه‌های TermuxLab را
+                ایجاد می‌کنیم تا فایل‌های ورودی، خروجی،
+                اسکریپت‌ها و مستندات از یکدیگر جدا باشند.
+            </p>
+
+
+            <h3>۲-۱. ایجاد پوشه اصلی پروژه</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>CREATE PROJECT DIRECTORY</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>mkdir -p "/storage/emulated/0/TermuxLab"</code></pre>
+
+            </div>
+
+
+            <h3>۲-۲. ایجاد پوشه ورودی</h3>
+
+            <p>
+                فایل‌های Excel موردنظر برای تبدیل
+                در این پوشه قرار می‌گیرند.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>INPUT DIRECTORY</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>mkdir -p "/storage/emulated/0/TermuxLab/Documents/input"</code></pre>
+
+            </div>
+
+
+            <h3>۲-۳. ایجاد پوشه خروجی</h3>
+
+            <p>
+                فایل‌های TXT تولیدشده در این مسیر ذخیره خواهند شد.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>OUTPUT DIRECTORY</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>mkdir -p "/storage/emulated/0/TermuxLab/Documents/output"</code></pre>
+
+            </div>
+
+
+            <h3>۲-۴. ایجاد پوشه اسکریپت‌ها</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>PERSONAL SCRIPT DIRECTORY</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>mkdir -p "/storage/emulated/0/TermuxLab/Personal Script"</code></pre>
+
+            </div>
+
+
+            <h3>۲-۵. ایجاد پوشه مستندات</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>TOOLS DIRECTORY</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>mkdir -p "/storage/emulated/0/TermuxLab/Tools"</code></pre>
+
+            </div>
+
+
+            <h3>۲-۶. مشاهده ساختار پوشه‌ها</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>CHECK DIRECTORIES</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>find "/storage/emulated/0/TermuxLab" -type d</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>توضیح ساختار پوشه‌ها</strong>
+
+                <b>Documents/input</b>
+
+                محل قرارگیری فایل‌های Excel ورودی.
+
+                <br><br>
+
+                <b>Documents/output</b>
+
+                محل ذخیره فایل‌های TXT تبدیل‌شده.
+
+                <br><br>
+
+                <b>Personal Script</b>
+
+                محل نگهداری اسکریپت پایتون و README.md.
+
+                <br><br>
+
+                <b>Tools</b>
+
+                محل نگهداری مستندات ابزار تبدیل.
+
+            </div>
+
+
+            <h3>۲-۷. قرار دادن فایل نمونه در پوشه ورودی</h3>
+
+            <p>
+                فرض می‌کنیم فایل Excel ما با نام
+                standard.xlsx در پوشه Download قرار دارد.
+                آن را به پوشه ورودی پروژه منتقل می‌کنیم.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>COPY SAMPLE FILE</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>cp "/storage/emulated/0/Download/standard.xlsx" \
+"/storage/emulated/0/TermuxLab/Documents/input/standard.xlsx"</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>توجه</strong>
+
+                نام standard.xlsx فقط نام نمونه این آموزش است.
+
+                فایل واقعی شما می‌تواند هر نام دیگری داشته باشد؛
+                کافی است نام آن در دستور کپی و اسکریپت
+                به‌درستی جایگزین شود.
+
+                مسیر ورودی نهایی باید به شکل زیر باشد:
+
+                <br><br>
+
+                <b dir="ltr">
+                /storage/emulated/0/TermuxLab/Documents/input/standard.xlsx
+                </b>
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 3 -->
+
+        <article class="card step green">
+
+            <h2>
+                <span class="step-number">۳</span>
+                مرحله سوم: ساخت اسکریپت تبدیل Excel به TSV
+            </h2>
+
+            <p>
+                اکنون که محیط و پوشه‌ها آماده شده‌اند،
+                اسکریپت اصلی را ایجاد می‌کنیم.
+                این برنامه فایل Excel را باز می‌کند،
+                اطلاعات Sheetها را می‌خواند و در قالب TSV
+                داخل فایل TXT ذخیره می‌کند.
+            </p>
+
+
+            <h3>۳-۱. ساخت فایل پایتون</h3>
+
+            <p>
+                دستور زیر یک فایل پایتون با نام
+                excel_to_tsv.py در پوشه Personal Script ایجاد می‌کند.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>CREATE PYTHON SCRIPT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>nano "/storage/emulated/0/TermuxLab/Personal Script/excel_to_tsv.py"</code></pre>
+
+            </div>
+
+
+            <h3>۳-۲. کدنویسی اسکریپت</h3>
+
+            <p>
+                کد زیر را به‌طور کامل داخل ویرایشگر Nano
+                قرار دهید.
+            </p>
+
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>excel_to_tsv.py</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+<pre><code>import os
+import csv
+from openpyxl import load_workbook
+
+# =========================
+# PATH CONFIGURATION
+# =========================
+
+INPUT_DIR = (
+    "/storage/emulated/0/TermuxLab/"
+    "Documents/input"
+)
+
+OUTPUT_DIR = (
+    "/storage/emulated/0/TermuxLab/"
+    "Documents/output"
+)
+
+# =========================
+# INPUT FILE
+# =========================
+
+FILES = [
+    "standard.xlsx"
+]
+
+# =========================
+# CREATE OUTPUT DIRECTORY
+# =========================
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+success = 0
+failed = 0
+
+print("=" * 50)
+print("       EXCEL TO TSV CONVERTER")
+print("=" * 50)
+
+# =========================
+# CONVERSION PROCESS
+# =========================
+
+for filename in FILES:
+
+    input_path = os.path.join(
+        INPUT_DIR,
+        filename
+    )
+
+    if not os.path.isfile(input_path):
+
+        print(f"\n[NOT FOUND] {filename}")
+        failed += 1
+        continue
+
+    workbook = None
+
+    try:
+
+        print(f"\n[PROCESSING] {filename}")
+
+        workbook = load_workbook(
+            input_path,
+            read_only=True,
+            data_only=True
+        )
+
+        base_name = os.path.splitext(filename)[0]
+
+        for sheet in workbook.worksheets:
+
+            if len(workbook.worksheets) == 1:
+
+                output_name = base_name + ".txt"
+
+            else:
+
+                output_name = (
+                    base_name + "_" + sheet.title + ".txt"
+                )
+
+            output_path = os.path.join(
+                OUTPUT_DIR,
+                output_name
+            )
+
+            row_count = 0
+
+            with open(
+                output_path,
+                "w",
+                encoding="utf-8-sig",
+                newline=""
+            ) as output_file:
+
+                writer = csv.writer(
+                    output_file,
+                    delimiter="\t",
+                    quoting=csv.QUOTE_MINIMAL,
+                    lineterminator="\n"
+                )
+
+                for row in sheet.iter_rows(
+                    values_only=True
+                ):
+
+                    writer.writerow([
+
+                        "" if value is None
+                        else str(value)
+
+                        for value in row
+
+                    ])
+
+                    row_count += 1
+
+            print(
+                f"[SUCCESS] {output_name} "
+                f"| Rows: {row_count}"
+            )
+
+        workbook.close()
+
+        success += 1
+
+    except Exception as error:
+
+        if workbook is not None:
+            workbook.close()
+
+        print(
+            f"[ERROR] {filename}: {error}"
+        )
+
+        failed += 1
+
+# =========================
+# FINAL REPORT
+# =========================
+
+print("\n" + "=" * 50)
+
+print("CONVERSION FINISHED")
+
+print(f"Successful files: {success}")
+print(f"Failed files: {failed}")
+
+print("=" * 50)
+
+print("\nOutput directory:")
+print(OUTPUT_DIR)</code></pre>
+
+            </div>
+
+
+            <h3>۳-۳. ذخیره اسکریپت</h3>
+
+            <p>
+                پس از قرار دادن کد در Nano،
+                مراحل زیر را برای ذخیره انجام دهید:
+            </p>
+
+            <div class="term-box">
+
+                <strong>روش ذخیره در Nano</strong>
+
+                ۱. کلید CTRL + O را فشار دهید.
+
+                <br>
+
+                ۲. کلید Enter را بزنید.
+
+                <br>
+
+                ۳. کلید CTRL + X را فشار دهید
+                تا از محیط ویرایشگر خارج شوید.
+
+            </div>
+
+
+            <h3>۳-۴. آشنایی با بخش‌های اصلی اسکریپت</h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>بخش</th>
+                        <th>وظیفه</th>
+                    </tr>
+
+                    <tr>
+                        <td>import os</td>
+                        <td>مدیریت مسیر فایل‌ها و پوشه‌ها</td>
+                    </tr>
+
+                    <tr>
+                        <td>import csv</td>
+                        <td>ساخت خروجی جدولی TSV</td>
+                    </tr>
+
+                    <tr>
+                        <td>load_workbook</td>
+                        <td>باز کردن فایل Excel</td>
+                    </tr>
+
+                    <tr>
+                        <td>INPUT_DIR</td>
+                        <td>تعیین مسیر ورودی</td>
+                    </tr>
+
+                    <tr>
+                        <td>OUTPUT_DIR</td>
+                        <td>تعیین مسیر خروجی</td>
+                    </tr>
+
+                    <tr>
+                        <td>FILES</td>
+                        <td>تعیین نام فایل‌های ورودی</td>
+                    </tr>
+
+                    <tr>
+                        <td>iter_rows</td>
+                        <td>خواندن اطلاعات سطرهای Sheet</td>
+                    </tr>
+
+                    <tr>
+                        <td>delimiter="\t"</td>
+                        <td>تعیین Tab به‌عنوان جداکننده ستون‌ها</td>
+                    </tr>
+
+                    <tr>
+                        <td>utf-8-sig</td>
+                        <td>ذخیره متن با UTF-8 و نشانگر BOM</td>
+                    </tr>
+
+                    <tr>
+                        <td>writer.writerow</td>
+                        <td>نوشتن هر ردیف در فایل خروجی</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>چرا از read_only=True استفاده می‌کنیم؟</strong>
+
+                این گزینه باعث می‌شود فایل Excel در حالت
+                فقط‌خواندنی و به‌صورت مرحله‌ای پردازش شود.
+
+                این روش برای فایل‌های حجیم مناسب‌تر است
+                و می‌تواند مصرف حافظه را کاهش دهد.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>چرا از data_only=True استفاده می‌کنیم؟</strong>
+
+                در سلول‌هایی که دارای فرمول Excel هستند،
+                برنامه تلاش می‌کند مقدار محاسبه‌شده و ذخیره‌شده
+                سلول را بخواند، نه متن فرمول را.
+
+                البته مقدار محاسبه‌شده باید قبلاً در فایل
+                توسط نرم‌افزار صفحه‌گسترده ذخیره شده باشد.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>چرا خروجی UTF-8 BOM است؟</strong>
+
+                این نوع کدگذاری به سازگاری بهتر متن فارسی
+                با برخی ویرایشگرهای متنی و نرم‌افزارهای
+                صفحه‌گسترده کمک می‌کند.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>چرا از csv.writer استفاده شده است؟</strong>
+
+                با وجود نام CSV، این کتابخانه امکان ساخت
+                فایل‌هایی با جداکننده‌های مختلف را فراهم می‌کند.
+
+                در این پروژه جداکننده را روی Tab تنظیم کرده‌ایم؛
+                بنابراین خروجی ساختار TSV خواهد داشت.
+
+                همچنین استفاده از csv.writer باعث می‌شود
+                سلول‌هایی که داخل آن‌ها Tab یا خط جدید وجود دارد،
+                به شکل استاندارد و قابل‌خواندن ذخیره شوند.
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 4 -->
+
+        <article class="card step blue">
+
+            <h2>
+                <span class="step-number">۴</span>
+                مرحله چهارم: اجرای اسکریپت
+            </h2>
+
+            <p>
+                پس از ذخیره کد، اسکریپت آماده اجرا است.
+                برای شروع تبدیل، دستور زیر را در Termux وارد کنید.
+            </p>
+
+
+            <h3>۴-۱. اجرای برنامه</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>RUN CONVERTER</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>python "/storage/emulated/0/TermuxLab/Personal Script/excel_to_tsv.py"</code></pre>
+
+            </div>
+
+
+            <h3>۴-۲. بررسی پیام‌های برنامه</h3>
+
+            <p>
+                هنگام اجرا، وضعیت پردازش فایل در محیط Termux
+                نمایش داده می‌شود.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>EXAMPLE TERMINAL OUTPUT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>==================================================
+       EXCEL TO TSV CONVERTER
+==================================================
+
+[PROCESSING] standard.xlsx
+
+[SUCCESS] standard.txt | Rows: 100
+
+==================================================
+CONVERSION FINISHED
+Successful files: 1
+Failed files: 0
+==================================================
+
+Output directory:
+/storage/emulated/0/TermuxLab/Documents/output</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>توضیح پیام‌های برنامه</strong>
+
+                <b>PROCESSING</b>
+
+                یعنی فایل در حال پردازش است.
+
+                <br><br>
+
+                <b>SUCCESS</b>
+
+                یعنی فایل با موفقیت تبدیل شده است.
+
+                <br><br>
+
+                <b>NOT FOUND</b>
+
+                یعنی فایل ورودی در مسیر مشخص‌شده وجود ندارد.
+
+                <br><br>
+
+                <b>ERROR</b>
+
+                یعنی هنگام پردازش فایل خطایی رخ داده است.
+
+            </div>
+
+
+            <h3>۴-۳. محل ذخیره نتیجه تبدیل</h3>
+
+            <p>
+                فایل خروجی با نام مشابه فایل ورودی
+                و پسوند TXT در پوشه output ذخیره می‌شود.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>OUTPUT FILE</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>/storage/emulated/0/TermuxLab/Documents/output/standard.txt</code></pre>
+
+            </div>
+
+
+            <h3>۴-۴. بررسی فایل خروجی</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>LIST OUTPUT FILES</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>ls -lh "/storage/emulated/0/TermuxLab/Documents/output/"</code></pre>
+
+            </div>
+
+
+            <h3>۴-۵. مشاهده محتوای فایل TXT</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>READ OUTPUT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>cat "/storage/emulated/0/TermuxLab/Documents/output/standard.txt"</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>نکته درباره نمایش فارسی در Termux</strong>
+
+                اگر حروف فارسی در محیط ترمینال به‌درستی نمایش
+                داده نشوند، لزوماً به معنی خراب بودن فایل نیست.
+
+                می‌توانید فایل TXT را با یک ویرایشگر متنی
+                سازگار با UTF-8 باز کنید.
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 5 -->
+
+        <article class="card step purple">
+
+            <h2>
+                <span class="step-number">۵</span>
+                مرحله پنجم: تبدیل چندین فایل Excel
+            </h2>
+
+            <p>
+                یکی از قابلیت‌های این ابزار، امکان تبدیل
+                چندین فایل Excel در یک مرحله است.
+                برای این کار کافی است فایل‌های موردنظر را
+                در پوشه input قرار دهیم و نام آن‌ها را
+                در فهرست FILES اسکریپت وارد کنیم.
+            </p>
+
+
+            <h3>۵-۱. نمونه فایل‌های ورودی</h3>
+
+            <div class="tree">
+
+<pre>
+TermuxLab/
+└── Documents/
+    └── input/
+        ├── استاندارد ها.xlsx
+        ├── استاندارد ها (1).xlsx
+        ├── استاندارد ها (2).xlsx
+        ├── استاندارد ها (3).xlsx
+        ├── استاندارد ها (4).xlsx
+        ├── استاندارد ها (5).xlsx
+        ├── استاندارد ها (6).xlsx
+        ├── استاندارد ها (7).xlsx
+        ├── استاندارد ها (8).xlsx
+        └── استاندارد ها (9).xlsx
+</pre>
+
+            </div>
+
+
+            <h3>۵-۲. تنظیم فهرست فایل‌ها در اسکریپت</h3>
+
+            <p>
+                بخش FILES را در اسکریپت پیدا کنید
+                و آن را با فهرست زیر جایگزین کنید.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>FILES CONFIGURATION</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>FILES = [
+    "استاندارد ها.xlsx",
+    "استاندارد ها (1).xlsx",
+    "استاندارد ها (2).xlsx",
+    "استاندارد ها (3).xlsx",
+    "استاندارد ها (4).xlsx",
+    "استاندارد ها (5).xlsx",
+    "استاندارد ها (6).xlsx",
+    "استاندارد ها (7).xlsx",
+    "استاندارد ها (8).xlsx",
+    "استاندارد ها (9).xlsx"
+]</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>نکته مهم</strong>
+
+                فایل‌های این بخش باید واقعاً در مسیر زیر
+                قرار داشته باشند:
+
+                <br><br>
+
+                <b dir="ltr">
+                /storage/emulated/0/TermuxLab/Documents/input/
+                </b>
+
+                نام فایل‌ها در اسکریپت باید دقیقاً با نام
+                فایل‌های موجود در پوشه یکسان باشد.
+
+            </div>
+
+
+            <h3>۵-۳. اجرای مجدد اسکریپت</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>BATCH CONVERSION</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>python "/storage/emulated/0/TermuxLab/Personal Script/excel_to_tsv.py"</code></pre>
+
+            </div>
+
+
+            <h3>۵-۴. نتیجه تبدیل گروهی</h3>
+
+            <div class="tree">
+
+<pre>
+TermuxLab/
+└── Documents/
+    │
+    ├── input/
+    │   ├── استاندارد ها.xlsx
+    │   ├── استاندارد ها (1).xlsx
+    │   ├── استاندارد ها (2).xlsx
+    │   └── ...
+    │
+    └── output/
+        ├── استاندارد ها.txt
+        ├── استاندارد ها (1).txt
+        ├── استاندارد ها (2).txt
+        ├── استاندارد ها (3).txt
+        ├── استاندارد ها (4).txt
+        ├── استاندارد ها (5).txt
+        ├── استاندارد ها (6).txt
+        ├── استاندارد ها (7).txt
+        ├── استاندارد ها (8).txt
+        └── استاندارد ها (9).txt
+</pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>تبدیل Sheetهای متعدد</strong>
+
+                اگر یک فایل Excel دارای چند Sheet باشد،
+                اسکریپت تمام Sheetها را جداگانه تبدیل می‌کند.
+
+                برای جلوگیری از جایگزینی خروجی‌ها،
+                نام Sheet نیز به نام فایل خروجی اضافه می‌شود.
+
+                مثلاً:
+
+                <br><br>
+
+                <b dir="ltr">standard_Sheet1.txt</b>
+
+                <br>
+
+                <b dir="ltr">standard_Sheet2.txt</b>
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 6 -->
+
+        <article class="card step green">
+
+            <h2>
+                <span class="step-number">۶</span>
+                مرحله ششم: ساخت مستندات پروژه
+            </h2>
+
+            <p>
+                برای نگهداری بهتر ابزار، توضیحات و روش اجرای آن،
+                دو فایل مستنداتی در پوشه‌های مربوطه ایجاد می‌کنیم.
+            </p>
+
+
+            <h3>۶-۱. ساخت README.md</h3>
+
+            <p>
+                فایل README.md راهنمای اجرای اسکریپت است
+                و در کنار فایل پایتون قرار می‌گیرد.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>CREATE README</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>cat > "/storage/emulated/0/TermuxLab/Personal Script/README.md" <<'EOF'
+# Excel to TSV Converter
+
+## Description
+Convert Excel XLSX files to TSV formatted TXT files.
+
+## Requirements
+- Termux
+- Python 3
+- OpenPyXL
+
+## Input Directory
+/storage/emulated/0/TermuxLab/Documents/input/
+
+## Output Directory
+/storage/emulated/0/TermuxLab/Documents/output/
+
+## Main Script
+excel_to_tsv.py
+
+## Execution
+
+python "/storage/emulated/0/TermuxLab/Personal Script/excel_to_tsv.py"
+
+## Features
+- XLSX to TXT conversion
+- TSV table structure
+- UTF-8 BOM encoding
+- Persian text support
+- Multiple worksheet support
+- Batch conversion
+
+EOF</code></pre>
+
+            </div>
+
+
+            <h3>۶-۲. ساخت مستندات ابزار</h3>
+
+            <p>
+                مستندات فنی ابزار در پوشه Tools ذخیره می‌شود.
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>CREATE TOOL DOCUMENTATION</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>cat > "/storage/emulated/0/TermuxLab/Tools/Excel_to_TSV_Documentation.md" <<'EOF'
+# Excel to TSV Tool Documentation
+
+## Tool Name
+Excel to TSV Converter
+
+## Purpose
+Convert XLSX files into TSV formatted TXT files.
+
+## Input Format
+XLSX
+
+## Output Format
+TXT / TSV
+
+## Encoding
+UTF-8 BOM
+
+## Delimiter
+Tab
+
+## Programming Language
+Python 3
+
+## Library
+OpenPyXL
+
+## Input Path
+/storage/emulated/0/TermuxLab/Documents/input/
+
+## Output Path
+/storage/emulated/0/TermuxLab/Documents/output/
+
+## Main Script
+Personal Script/excel_to_tsv.py
+
+## Supported Features
+- Persian text
+- Multiple XLSX files
+- Multiple worksheets
+- Read-only processing
+- TSV output
+
+EOF</code></pre>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>تفاوت README و Documentation</strong>
+
+                README.md راهنمای استفاده و اجرای اسکریپت است.
+
+                <br><br>
+
+                فایل Documentation شامل اطلاعات فنی ابزار،
+                فرمت ورودی و خروجی، مسیرها و قابلیت‌های آن است.
+
+            </div>
+
+        </article>
+
+
+        <!-- STEP 7 -->
+
+        <article class="card step blue">
+
+            <h2>
+                <span class="step-number">۷</span>
+                مرحله هفتم: بررسی نهایی پروژه
+            </h2>
+
+            <p>
+                در آخرین مرحله، ساختار پوشه‌ها و فایل‌های
+                تولیدشده را بررسی می‌کنیم.
+            </p>
+
+
+            <h3>۷-۱. مشاهده تمام فایل‌های پروژه</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>PROJECT FILES</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>find "/storage/emulated/0/TermuxLab" -type f</code></pre>
+
+            </div>
+
+
+            <h3>۷-۲. مشاهده فایل‌های خروجی</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>OUTPUT FILES</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>ls -lh "/storage/emulated/0/TermuxLab/Documents/output/"</code></pre>
+
+            </div>
+
+
+            <h3>۷-۳. بررسی محتوای فایل خروجی</h3>
+
+            <div class="code-box">
+
+                <div class="code-head">
+                    <span>VERIFY TXT CONTENT</span>
+                    <button class="copy-btn">کپی کد</button>
+                </div>
+
+                <pre><code>head -n 10 "/storage/emulated/0/TermuxLab/Documents/output/standard.txt"</code></pre>
+
+            </div>
+
+
+            <h3>۷-۴. ساختار نهایی پروژه</h3>
+
+            <div class="tree">
+
+<pre>
+<span class="root">TermuxLab/</span>
+│
+├── <span class="step1">Tools/</span>
+│   └── Excel_to_TSV_Documentation.md
+│
+├── <span class="step2">Personal Script/</span>
+│   ├── excel_to_tsv.py
+│   └── README.md
+│
+└── <span class="step3">Documents/</span>
+    │
+    ├── input/
+    │   ├── استاندارد ها.xlsx
+    │   ├── استاندارد ها (1).xlsx
+    │   ├── استاندارد ها (2).xlsx
+    │   └── ...
+    │
+    └── output/
+        ├── استاندارد ها.txt
+        ├── استاندارد ها (1).txt
+        ├── استاندارد ها (2).txt
+        └── ...
+</pre>
+
+            </div>
+
+        </article>
+
+
+        <!-- IMPORTANT NOTES -->
+
+        <div class="card">
+
+            <h2>نکات مهم و محدودیت‌های ابزار</h2>
+
+
+            <div class="term-box">
+
+                <strong>۱. فرمت‌های پشتیبانی‌شده</strong>
+
+                این نسخه برای خواندن فایل‌های Excel با پسوند XLSX
+                طراحی شده است.
+
+                فایل‌های XLS، CSV، PDF و سایر فرمت‌ها
+                مستقیماً در نسخه فعلی پشتیبانی نمی‌شوند.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>۲. حفظ ظاهر فایل Excel</strong>
+
+                خروجی TSV فقط اطلاعات جدولی را نگهداری می‌کند.
+
+                رنگ سلول‌ها، فونت، اندازه ستون‌ها،
+                تصاویر، نمودارها، قالب‌بندی و طراحی ظاهری
+                Excel به فایل TXT منتقل نمی‌شوند.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>۳. فرمول‌های Excel</strong>
+
+                برنامه با گزینه data_only=True مقدار محاسبه‌شده
+                و ذخیره‌شده فرمول‌ها را می‌خواند.
+
+                اگر فایل Excel قبلاً محاسبه و ذخیره نشده باشد،
+                ممکن است مقدار مورد انتظار در خروجی موجود نباشد.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>۴. فایل‌های دارای چند Sheet</strong>
+
+                تمام Sheetهای هر فایل پردازش می‌شوند.
+
+                در فایل‌های چند Sheet، خروجی هر Sheet
+                در فایل TXT جداگانه ذخیره خواهد شد.
+
+                        </div>
+
+
+            <div class="term-box">
+
+                <strong>۵. فایل‌های خروجی هم‌نام</strong>
+
+                اگر فایل TXT با همان نام از قبل در پوشه خروجی
+                وجود داشته باشد، اجرای مجدد اسکریپت آن را
+                بازنویسی می‌کند.
+
+                در صورت نیاز، ابتدا از خروجی‌های قبلی نسخه پشتیبان بگیرید.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>۶. امنیت اطلاعات</strong>
+
+                پردازش این اسکریپت به‌صورت محلی روی گوشی انجام می‌شود.
+
+                اطلاعات فایل Excel برای تبدیل به سرور خارجی
+                ارسال نمی‌شوند.
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>۷. تفاوت TSV با CSV</strong>
+
+                در TSV جداکننده ستون‌ها Tab است؛
+                اما در CSV معمولاً از کاما استفاده می‌شود.
+
+                انتخاب TSV برای این پروژه باعث می‌شود
+                ساختار اطلاعات جدولی بدون استفاده از کاما
+                به‌عنوان جداکننده اصلی ذخیره شود.
+
+            </div>
+
+        </div>
+
+
+        <!-- FINAL SUMMARY -->
+
+        <div class="card">
+
+            <h2>جمع‌بندی پروژه</h2>
+
+            <p>
+                در این آموزش یک ابزار تبدیل فایل Excel به
+                فایل متنی TSV را با استفاده از Python و
+                OpenPyXL در محیط Termux ایجاد کردیم.
+            </p>
+
+            <p>
+                برنامه می‌تواند یک یا چند فایل XLSX را دریافت کند،
+                اطلاعات Sheetهای آن‌ها را بخواند و با حفظ ترتیب
+                سطرها و ستون‌ها، داده‌ها را در قالب فایل TXT
+                با جداکننده Tab ذخیره کند.
+            </p>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>مشخصه</th>
+                        <th>مقدار</th>
+                    </tr>
+
+                    <tr>
+                        <td>نام ابزار</td>
+                        <td>Excel to TSV Converter</td>
+                    </tr>
+
+                    <tr>
+                        <td>فرمت ورودی</td>
+                        <td>XLSX</td>
+                    </tr>
+
+                    <tr>
+                        <td>فرمت خروجی</td>
+                        <td>TXT</td>
+                    </tr>
+
+                    <tr>
+                        <td>ساختار خروجی</td>
+                        <td>TSV</td>
+                    </tr>
+
+                    <tr>
+                        <td>کدگذاری</td>
+                        <td>UTF-8 BOM</td>
+                    </tr>
+
+                    <tr>
+                        <td>زبان برنامه‌نویسی</td>
+                        <td>Python</td>
+                    </tr>
+
+                    <tr>
+                        <td>کتابخانه اصلی</td>
+                        <td>OpenPyXL</td>
+                    </tr>
+
+                    <tr>
+                        <td>محیط اجرا</td>
+                        <td>Termux</td>
+                    </tr>
+
+                    <tr>
+                        <td>نوع پردازش</td>
+                        <td>محلی و آفلاین</td>
+                    </tr>
+
+                    <tr>
+                        <td>پشتیبانی از چند فایل</td>
+                        <td>بله</td>
+                    </tr>
+
+                    <tr>
+                        <td>پشتیبانی از چند Sheet</td>
+                        <td>بله</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <div class="term-box">
+
+                <strong>مسیر نهایی فایل‌های خروجی</strong>
+
+                تمام فایل‌های تبدیل‌شده در مسیر زیر
+                ذخیره می‌شوند:
+
+                <br><br>
+
+                <b dir="ltr">
+                /storage/emulated/0/TermuxLab/Documents/output/
+                </b>
+
+                <br><br>
+
+                از این پوشه می‌توانید فایل‌های TXT را
+                مشاهده، ویرایش، انتقال یا در نرم‌افزارهای
+                سازگار با TSV وارد کنید.
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    TermuxLab — Terminal Commands
+
+    <br>
+
+    آموزش تبدیل Excel به جدول TSV و فایل TXT
+
+    <br>
+
+    Python | OpenPyXL | Termux
+
+</footer>
+
+
+
+
+<script src="js/script.js" defer></script>
+</body>
+
+</html>
